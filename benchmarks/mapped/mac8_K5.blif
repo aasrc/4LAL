@@ -1,0 +1,1067 @@
+# Benchmark "mac8" written by ABC on Wed Nov 25 17:55:36 2026
+.model mac8
+.inputs a0 a1 a2 a3 a4 a5 a6 a7 w0 w1 w2 w3 w4 w5 w6 w7 s0 s1 s2 s3 s4 s5 \
+ s6 s7 s8 s9 s10 s11 s12 s13 s14 s15
+.outputs y0 y1 y2 y3 y4 y5 y6 y7 y8 y9 y10 y11 y12 y13 y14 y15
+.names a0 w0 s0 y0
+-01 1
+0-1 1
+110 1
+.names a0 w0 s0 new_n52 s1 y1
+--001 1
+--010 1
+-0-01 1
+-0-10 1
+0--01 1
+0--10 1
+11100 1
+11111 1
+.names a0 w1 a1 w0 new_n52
+-011 1
+0-11 1
+11-0 1
+110- 1
+.names new_n54 new_n57 s2 y2
+000 1
+011 1
+101 1
+110 1
+.names new_n55 new_n56 new_n54
+01 1
+10 1
+.names a1 w1 a2 w0 new_n55
+-011 1
+0-11 1
+11-0 1
+110- 1
+.names a1 w0 w1 w2 a0 new_n56
+--011 0
+-0-11 0
+0--11 0
+11101 0
+.names new_n52 s1 w0 s0 a0 new_n57
+-1111 1
+1-111 1
+11--- 1
+.names new_n54 new_n57 s2 new_n59 s3 y3
+-0001 1
+-0010 1
+-1100 1
+-1111 1
+0-100 1
+0-111 1
+01-00 1
+01-11 1
+1-001 1
+1-010 1
+10-01 1
+10-10 1
+.names new_n55 new_n62 new_n63 new_n60 new_n61 new_n59
+--101 1
+--110 1
+-1000 1
+-1011 1
+00-01 1
+00-10 1
+1-000 1
+1-011 1
+.names a1 a2 w1 w0 a3 new_n60
+--011 1
+-0-11 1
+-110- 1
+011-0 1
+1--11 1
+.names a0 w3 a1 w2 new_n61
+-011 1
+0-11 1
+11-0 1
+110- 1
+.names a0 a1 w0 w1 w2 new_n62
+11111 1
+.names a1 w0 w1 w2 a0 new_n63
+---11 0
+111-1 0
+.names new_n65 new_n75 s4 y4
+001 1
+010 1
+100 1
+111 1
+.names new_n66 new_n73 new_n74 new_n61 new_n67 new_n65
+-0001 1
+-0110 1
+-1010 1
+-1100 1
+0-001 1
+0-110 1
+00-01 1
+000-1 1
+1-010 1
+1-100 1
+11-00 1
+11111 1
+.names new_n62 new_n55 new_n63 new_n66
+-10 1
+1-0 1
+.names new_n68 new_n69 new_n70 new_n71 new_n72 new_n67
+00001 1
+00010 1
+00100 1
+00111 1
+01000 1
+01011 1
+01101 1
+01110 1
+10000 1
+10011 1
+10101 1
+10110 1
+11001 1
+11010 1
+11100 1
+11111 1
+.names a2 a3 w0 w1 new_n68
+1111 1
+.names a0 a1 w2 w3 new_n69
+1111 1
+.names a3 w1 a4 w0 new_n70
+-011 1
+0-11 1
+11-0 1
+110- 1
+.names a2 w2 new_n71
+11 1
+.names a0 w4 a1 w3 new_n72
+-011 1
+0-11 1
+11-0 1
+110- 1
+.names a1 a2 w0 w1 new_n73
+1111 1
+.names a2 w1 a3 w0 new_n74
+-011 1
+0-11 1
+11-0 1
+110- 1
+.names new_n54 new_n59 s3 new_n57 s2 new_n75
+--111 1
+-1-11 1
+-11-- 1
+0-1-1 1
+0-11- 1
+01--1 1
+01-1- 1
+.names new_n77 new_n90 s5 y5
+000 1
+011 1
+101 1
+110 1
+.names new_n78 new_n89 new_n79 new_n80 new_n77
+-101 1
+-110 1
+0000 1
+0011 1
+1-01 1
+1-10 1
+.names new_n73 new_n74 new_n61 new_n67 new_n78
+-111 1
+1-11 1
+11-1 1
+.names new_n67 new_n73 new_n74 new_n61 new_n66 new_n79
+01111 1
+10011 1
+10101 1
+11001 1
+.names new_n81 new_n84 new_n87 new_n88 new_n80
+0000 1
+0011 1
+0101 1
+0110 1
+1001 1
+1010 1
+1100 1
+1111 1
+.names a0 w4 new_n82 new_n71 new_n83 new_n81
+--001 1
+--110 1
+-0-01 1
+-00-1 1
+0--01 1
+0-0-1 1
+11-10 1
+111-0 1
+.names a1 w3 new_n82
+11 1
+.names a4 w1 a5 w0 new_n83
+-011 1
+0-11 1
+11-0 1
+110- 1
+.names a0 w5 new_n85 new_n86 new_n84
+-001 1
+-010 1
+0-01 1
+0-10 1
+1100 1
+1111 1
+.names a1 w4 new_n85
+11 1
+.names a2 w3 a3 w2 new_n86
+-011 1
+0-11 1
+11-0 1
+110- 1
+.names new_n68 new_n69 new_n70 new_n87
+-00 1
+0-0 1
+00- 1
+.names a3 a4 w0 w1 new_n88
+1111 1
+.names new_n71 new_n72 new_n68 new_n69 new_n70 new_n89
+--000 0
+--011 0
+--101 0
+--110 0
+00--- 0
+11--- 0
+.names new_n65 new_n75 s4 new_n90
+-11 1
+1-1 1
+11- 1
+.names new_n92 new_n110 s6 y6
+001 1
+010 1
+100 1
+111 1
+.names new_n93 new_n95 new_n92
+00 1
+11 1
+.names new_n89 new_n78 new_n79 new_n80 new_n94 new_n93
+--001 1
+-00-1 1
+-1-10 1
+-11-0 1
+0-110 1
+00-01 1
+1-100 1
+10-11 1
+.names new_n89 new_n87 new_n81 new_n84 new_n88 new_n94
+-0001 1
+-0010 1
+-0100 1
+-0111 1
+1-001 1
+1-010 1
+1-100 1
+1-111 1
+10--- 1
+.names new_n96 new_n97 new_n99 new_n95
+000 1
+011 1
+101 1
+110 1
+.names new_n81 new_n88 new_n84 new_n96
+011 1
+101 1
+.names new_n98 new_n88 new_n83 new_n97
+-11 1
+1-1 1
+11- 1
+.names new_n82 new_n71 a0 w4 new_n98
+-111 1
+1-11 1
+11-- 1
+.names new_n100 new_n101 new_n105 new_n99
+000 1
+011 1
+101 1
+110 1
+.names new_n85 new_n86 a0 w5 new_n100
+0111 1
+1011 1
+.names new_n102 new_n103 new_n104 new_n101
+001 1
+010 1
+100 1
+111 1
+.names a0 w6 a1 w5 new_n102
+-011 1
+0-11 1
+11-0 1
+110- 1
+.names a4 w2 new_n103
+11 1
+.names a2 w4 a3 w3 new_n104
+-011 1
+0-11 1
+11-0 1
+110- 1
+.names new_n85 new_n108 new_n107 new_n106 new_n109 new_n105
+--101 1
+--110 1
+-1000 1
+-1011 1
+00-01 1
+00-10 1
+1-000 1
+1-011 1
+.names a4 a5 w0 w1 new_n106
+1111 1
+.names w2 a3 a2 w3 new_n107
+--11 0
+11-- 0
+.names a2 a3 w2 w3 new_n108
+1111 1
+.names a5 w1 a6 w0 new_n109
+-011 1
+0-11 1
+11-0 1
+110- 1
+.names new_n77 new_n90 s5 new_n110
+-00 1
+1-0 1
+10- 1
+.names new_n92 new_n110 s6 new_n112 s7 y7
+-0100 1
+-0111 1
+-1001 1
+-1010 1
+0-100 1
+0-111 1
+00-00 1
+00-11 1
+1-001 1
+1-010 1
+11-01 1
+11-10 1
+.names new_n113 new_n95 new_n94 new_n114 new_n112
+-001 1
+-110 1
+0-01 1
+00-1 1
+1-10 1
+11-0 1
+.names new_n78 new_n89 new_n80 new_n79 new_n113
+-011 1
+-101 1
+1--1 1
+1-1- 1
+.names new_n96 new_n97 new_n99 new_n115 new_n117 new_n114
+-0100 1
+-0111 1
+-1001 1
+-1010 1
+0-100 1
+0-111 1
+00-00 1
+00-11 1
+1-001 1
+1-010 1
+11-01 1
+11-10 1
+.names new_n100 new_n101 new_n116 new_n106 new_n109 new_n115
+-0000 0
+-1111 0
+0-000 0
+00-00 0
+000-0 0
+0000- 0
+1-111 0
+11-11 0
+111-1 0
+1111- 0
+.names new_n108 new_n85 new_n107 new_n116
+-10 1
+1-0 1
+.names new_n118 new_n119 new_n123 new_n126 new_n117
+0001 1
+0010 1
+0100 1
+0111 1
+1000 1
+1011 1
+1101 1
+1110 1
+.names new_n103 new_n104 new_n102 new_n118
+011 1
+101 1
+.names new_n120 new_n121 new_n122 new_n119
+001 1
+010 1
+100 1
+111 1
+.names a0 a1 w5 w6 new_n120
+1111 1
+.names a2 w5 new_n121
+11 1
+.names a0 w7 a1 w6 new_n122
+-011 1
+01-0 1
+010- 1
+1-11 1
+.names new_n124 new_n125 new_n123
+01 1
+10 1
+.names a5 w2 new_n124
+11 1
+.names a3 w4 a4 w3 new_n125
+-011 1
+0-11 1
+11-0 1
+110- 1
+.names new_n103 new_n104 new_n127 new_n128 new_n129 new_n126
+--100 1
+--111 1
+-0001 1
+-0010 1
+0-001 1
+0-010 1
+11-00 1
+11-11 1
+.names a2 a3 w3 w4 new_n127
+1111 1
+.names a5 a6 w0 w1 new_n128
+1111 1
+.names a6 w1 a7 w0 w7 new_n129
+-0-00 1
+-00-0 1
+-0111 1
+0--00 1
+0-0-0 1
+0-111 1
+11-01 1
+110-1 1
+11110 1
+.names new_n131 new_n150 y8
+00 1
+11 1
+.names new_n132 new_n135 new_n148 s8 new_n131
+0000 1
+0011 1
+0101 1
+0110 1
+1001 1
+1010 1
+1100 1
+1111 1
+.names new_n113 new_n133 new_n134 new_n95 new_n94 new_n132
+--000 1
+-1-00 1
+-10-- 1
+0-0-0 1
+0-00- 1
+01--0 1
+01-0- 1
+.names new_n115 new_n117 new_n133
+01 1
+10 1
+.names new_n96 new_n99 new_n97 new_n134
+-01 1
+1-1 1
+10- 1
+.names new_n136 new_n146 new_n147 new_n135
+001 1
+010 1
+100 1
+111 1
+.names new_n137 new_n138 new_n141 new_n143 new_n144 new_n136
+00000 1
+00011 1
+00101 1
+00110 1
+01001 1
+01010 1
+01100 1
+01111 1
+10001 1
+10010 1
+10100 1
+10111 1
+11000 1
+11011 1
+11101 1
+11110 1
+.names new_n123 new_n120 new_n121 new_n122 new_n137
+-101 1
+-110 1
+1-01 1
+1-10 1
+11-- 1
+.names a7 w0 w1 new_n139 new_n140 new_n138
+-0000 1
+-0011 1
+-1100 1
+-1111 1
+0--00 1
+0--11 1
+10101 1
+10110 1
+11001 1
+11010 1
+.names new_n124 a3 w4 w3 a4 new_n139
+-1111 0
+1--11 0
+111-- 0
+.names w7 w1 a6 a7 w0 new_n140
+-1111 0
+1--11 0
+111-- 0
+.names a4 w4 a5 w3 new_n142 new_n141
+-0-01 1
+-00-1 1
+-0110 1
+0--01 1
+0-0-1 1
+0-110 1
+11-00 1
+110-0 1
+11111 1
+.names a6 w2 new_n142
+11 1
+.names new_n121 a0 w7 w6 a1 new_n143
+-0111 0
+1--11 0
+101-- 0
+.names a1 w7 a2 w6 new_n145 new_n144
+-0-01 1
+-00-1 1
+-0110 1
+01-00 1
+010-0 1
+01111 1
+1--01 1
+1-0-1 1
+1-110 1
+.names a3 w5 new_n145
+11 1
+.names new_n118 new_n126 new_n119 new_n123 new_n146
+-001 1
+-010 1
+1-01 1
+1-10 1
+10-- 1
+.names new_n103 new_n104 new_n128 new_n129 new_n127 new_n147
+--01- 1
+-0-10 1
+-00-0 1
+0--10 1
+0-0-0 1
+.names new_n149 new_n116 new_n106 new_n109 new_n117 new_n148
+--001 1
+-0-01 1
+-00-1 1
+1---1 1
+1-00- 1
+10-0- 1
+100-- 1
+.names new_n100 new_n101 new_n105 new_n149
+-00 1
+0-0 1
+00- 1
+.names new_n92 new_n112 new_n110 s7 s6 new_n150
+--011 1
+-1-1- 1
+-10-1 1
+0--11 1
+0-01- 1
+01--1 1
+010-- 1
+.names s8 new_n150 new_n131 new_n152 s9 y9
+-0001 1
+-0010 1
+-1000 1
+-1011 1
+0-101 1
+0-110 1
+1-100 1
+1-111 1
+.names new_n132 new_n135 new_n148 new_n153 new_n154 new_n152
+-0100 1
+-0111 1
+-1001 1
+-1010 1
+0-001 1
+0-010 1
+01-01 1
+01-10 1
+1-100 1
+1-111 1
+10-00 1
+10-11 1
+.names new_n136 new_n146 new_n147 new_n153
+-01 1
+1-1 1
+10- 1
+.names new_n155 new_n156 new_n166 new_n154
+001 1
+010 1
+100 1
+111 1
+.names new_n137 new_n138 new_n141 new_n143 new_n144 new_n155
+-0000 1
+-0011 1
+-0101 1
+-0110 1
+1-000 1
+1-011 1
+1-101 1
+1-110 1
+10--- 1
+.names new_n157 new_n165 new_n156
+01 1
+10 1
+.names new_n158 new_n159 new_n161 new_n162 new_n164 new_n157
+00000 1
+00011 1
+00101 1
+00110 1
+01001 1
+01010 1
+01100 1
+01111 1
+10001 1
+10010 1
+10100 1
+10111 1
+11000 1
+11011 1
+11101 1
+11110 1
+.names new_n142 a4 w4 w3 a5 new_n158
+-1111 0
+1--11 0
+111-- 0
+.names a2 w7 a3 w6 new_n160 new_n159
+-0-01 1
+-00-1 1
+-0110 1
+01-00 1
+010-0 1
+01111 1
+1--01 1
+1-0-1 1
+1-110 1
+.names a4 w5 new_n160
+11 1
+.names new_n145 a1 w7 w6 a2 new_n161
+-0111 0
+1--11 0
+101-- 0
+.names a6 w3 a7 w2 new_n163 new_n162
+-0-01 1
+-00-1 1
+-0110 1
+0--01 1
+0-0-1 1
+0-110 1
+11-00 1
+110-0 1
+11111 1
+.names a5 w4 new_n163
+11 1
+.names w0 w1 a7 new_n164
+--0 1
+00- 1
+.names new_n141 new_n144 new_n143 new_n165
+-01 1
+0-1 1
+00- 1
+.names new_n139 new_n140 w0 w1 a7 new_n166
+-0011 0
+-0101 0
+0-011 0
+0-101 0
+00--- 0
+.names new_n168 new_n169 s10 y10
+000 1
+011 1
+101 1
+110 1
+.names s8 new_n150 new_n152 s9 new_n131 new_n168
+--00- 1
+-0-00 1
+-00-0 1
+0--01 1
+0-0-1 1
+.names new_n170 new_n171 new_n185 new_n169
+001 1
+010 1
+100 1
+111 1
+.names new_n132 new_n153 new_n148 new_n154 new_n135 new_n170
+--011 1
+-0-1- 1
+-00-1 1
+0--11 1
+0-01- 1
+00--1 1
+000-- 1
+.names new_n172 new_n182 new_n184 new_n171
+000 1
+011 1
+101 1
+110 1
+.names new_n173 new_n175 new_n181 new_n172
+000 1
+011 1
+101 1
+110 1
+.names new_n174 new_n164 new_n173
+01 1
+10 1
+.names new_n163 a6 w3 w2 a7 new_n174
+-1111 0
+1--11 0
+111-- 0
+.names new_n176 new_n177 new_n180 new_n175
+001 1
+010 1
+100 1
+111 1
+.names new_n160 a2 w7 w6 a3 new_n176
+-0111 0
+1--11 0
+101-- 0
+.names new_n178 new_n179 new_n177
+01 1
+10 1
+.names a3 w7 a4 w6 new_n178
+-011 1
+01-0 1
+010- 1
+1-11 1
+.names a5 w5 new_n179
+11 1
+.names a6 w4 a7 w2 w3 new_n180
+-0101 0
+-0110 0
+0-101 0
+0-110 0
+11-00 0
+11-11 0
+110-- 0
+.names new_n159 new_n162 new_n161 new_n181
+-01 1
+0-1 1
+00- 1
+.names new_n183 new_n165 new_n158 new_n164 new_n182
+-001 1
+-010 1
+0-01 1
+0-10 1
+00-- 1
+.names new_n159 new_n161 new_n162 new_n183
+001 1
+010 1
+100 1
+111 1
+.names new_n158 new_n164 new_n184
+00 1
+.names new_n155 new_n156 new_n166 new_n185
+-11 1
+0-1 1
+01- 1
+.names new_n168 new_n169 s10 new_n187 y11
+-000 1
+-111 1
+0-11 1
+01-1 1
+1-00 1
+10-0 1
+.names new_n170 new_n171 new_n185 new_n188 s11 new_n187
+-0001 1
+-0010 1
+-1100 1
+-1111 1
+0-100 1
+0-111 1
+01-00 1
+01-11 1
+1-001 1
+1-010 1
+10-01 1
+10-10 1
+.names new_n189 new_n200 new_n201 new_n188
+000 1
+011 1
+101 1
+110 1
+.names new_n190 new_n197 new_n198 new_n189
+001 1
+010 1
+100 1
+111 1
+.names new_n191 new_n192 new_n195 new_n190
+000 1
+011 1
+101 1
+110 1
+.names new_n176 new_n177 new_n180 new_n191
+-01 1
+1-1 1
+10- 1
+.names new_n193 new_n194 new_n192
+00 1
+11 1
+.names new_n179 a3 w7 w6 a4 new_n193
+-0111 0
+1--11 0
+101-- 0
+.names w2 w3 w4 a7 new_n194
+0011 1
+0101 1
+1001 1
+1111 1
+.names a4 w7 a5 w6 new_n196 new_n195
+-0-01 1
+-00-1 1
+-0110 1
+01-00 1
+010-0 1
+01111 1
+1--01 1
+1-0-1 1
+1-110 1
+.names a6 w5 new_n196
+11 1
+.names new_n173 new_n181 new_n175 new_n197
+-01 1
+1-1 1
+10- 1
+.names new_n164 new_n199 new_n198
+00 1
+11 1
+.names w2 w3 a6 w4 a7 new_n199
+-1111 1
+1-111 1
+11--1 1
+.names new_n172 new_n182 new_n184 new_n200
+-00 1
+0-0 1
+00- 1
+.names new_n174 new_n164 new_n201
+00 1
+.names new_n203 new_n204 s12 y12
+001 1
+010 1
+100 1
+111 1
+.names s11 new_n168 new_n169 s10 new_n187 new_n203
+--000 1
+-1-00 1
+-10-0 1
+0---1 1
+.names new_n205 new_n207 new_n216 new_n204
+001 1
+010 1
+100 1
+111 1
+.names new_n170 new_n206 new_n200 new_n171 new_n185 new_n205
+--111 1
+-0-11 1
+-01-- 1
+0-1-1 1
+0-11- 1
+00--1 1
+00-1- 1
+.names new_n189 new_n201 new_n206
+01 1
+10 1
+.names new_n164 new_n199 new_n208 new_n215 new_n207
+-001 1
+-010 1
+0100 1
+0111 1
+1-01 1
+1-10 1
+.names new_n209 new_n213 new_n214 new_n208
+001 1
+010 1
+100 1
+111 1
+.names new_n210 new_n211 new_n212 new_n209
+001 1
+010 1
+100 1
+111 1
+.names new_n196 a4 w7 w6 a5 new_n210
+-0111 0
+1--11 0
+101-- 0
+.names w2 w3 w4 w5 a7 new_n211
+00011 0
+00101 0
+01001 0
+01111 0
+10001 0
+10111 0
+11011 0
+11101 0
+.names a5 w7 a6 w6 new_n212
+-011 1
+01-0 1
+010- 1
+1-11 1
+.names new_n195 new_n194 new_n193 new_n213
+-01 1
+0-1 1
+00- 1
+.names w2 w3 w4 a7 new_n164 new_n214
+---00 1
+-00-0 1
+-1111 1
+0-0-0 1
+00--0 1
+1-111 1
+11-11 1
+.names new_n191 new_n198 new_n192 new_n195 new_n215
+-000 1
+-011 1
+1-00 1
+1-11 1
+10-- 1
+.names new_n197 new_n201 new_n190 new_n198 new_n216
+-101 1
+-110 1
+1-01 1
+1-10 1
+11-- 1
+.names new_n203 new_n204 s12 new_n218 s13 y13
+-0100 1
+-0111 1
+-1001 1
+-1010 1
+0-100 1
+0-111 1
+00-00 1
+00-11 1
+1-001 1
+1-010 1
+11-01 1
+11-10 1
+.names new_n205 new_n207 new_n216 new_n219 new_n218
+-001 1
+-110 1
+0-10 1
+01-0 1
+1-01 1
+10-1 1
+.names new_n220 new_n229 new_n219
+01 1
+10 1
+.names new_n221 new_n226 new_n227 new_n228 new_n220
+-101 1
+-110 1
+0000 1
+0011 1
+1-01 1
+1-10 1
+.names new_n222 new_n223 new_n211 new_n225 new_n221
+0001 1
+0010 1
+0100 1
+0111 1
+.names new_n209 new_n213 new_n214 new_n222
+011 0
+100 0
+.names new_n224 a5 w7 w6 a6 new_n223
+-0111 1
+1--11 1
+101-- 1
+.names a7 w5 new_n224
+11 1
+.names a6 w7 a7 w6 new_n225
+-011 0
+01-0 0
+010- 0
+1-11 0
+.names new_n223 new_n211 new_n225 new_n222 new_n226
+0001 1
+0111 1
+1011 1
+1101 1
+.names new_n210 new_n194 new_n224 new_n212 new_n227
+-101 1
+-110 1
+0-01 1
+0-10 1
+01-- 1
+.names w2 w3 w4 new_n164 a7 new_n228
+-1101 1
+1-101 1
+11-01 1
+.names new_n208 new_n215 new_n164 new_n199 new_n229
+-001 1
+0-01 1
+00-- 1
+.names new_n231 new_n239 s14 y14
+001 1
+010 1
+100 1
+111 1
+.names new_n232 new_n233 new_n234 new_n231
+-11 1
+000 1
+1-1 1
+.names new_n205 new_n207 new_n216 new_n219 new_n232
+-111 1
+0-11 1
+01-1 1
+.names new_n220 new_n229 new_n233
+11 1
+.names new_n226 new_n221 new_n227 new_n228 new_n235 new_n234
+-0000 1
+-0110 1
+-1-01 1
+-11-1 1
+0-010 1
+0-101 1
+1-011 1
+10-00 1
+.names new_n209 new_n213 new_n214 new_n236 new_n237 new_n235
+--001 1
+--010 1
+-0-01 1
+-0-10 1
+01100 1
+01111 1
+1--01 1
+1--10 1
+.names new_n223 new_n194 new_n224 new_n225 new_n236
+-100 1
+-111 1
+1-00 1
+1-11 1
+11-- 1
+.names w7 a7 new_n194 new_n238 new_n237
+--11 1
+-100 1
+0-00 1
+.names a7 w5 w6 a6 w7 new_n238
+--001 0
+-0-01 0
+-00-- 0
+0---- 0
+.names new_n203 new_n218 s13 s12 new_n204 new_n239
+--001 1
+-0-01 1
+-00-- 1
+1-0-1 1
+1-00- 1
+10--1 1
+10-0- 1
+.names new_n231 new_n239 s14 new_n241 y15
+-010 1
+-101 1
+0-10 1
+00-0 1
+1-01 1
+11-1 1
+.names w7 new_n233 new_n232 new_n234 s15 new_n241
+--111 1
+-0001 1
+-0010 1
+-1-11 1
+-1000 1
+0-100 1
+1-1-1 1
+.end

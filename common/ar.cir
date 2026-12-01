@@ -1,0 +1,28 @@
+* [Under ngspice 36, { aa, q2, ar, s2, c2, cr, th }.cir produce pixel-by-pixel identical graphs to e.cir. Use files in vcs checked in 3:05 PM 3/13/2022 (public)]
+* ar.cir Stub when no CMOS present.
+
+* Copyright 2022 Zettaflops LLC
+
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+
+*     http://www.apache.org/licenses/LICENSE-2.0
+
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+
+.if (MD=2)
+
+xM20 61 119 inv psu8 pFET n='15u/ll' m=1
+xM21 70 119 inv nsu8 nFET n='15u/ll' m=1                    $ COMPAT_COMMENTIN
+c2 inv 0 Cb
+
+.else
+
+r997 inv 0 1e9
+
+.endif

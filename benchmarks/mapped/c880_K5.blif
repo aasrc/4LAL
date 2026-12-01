@@ -1,0 +1,351 @@
+# Benchmark "c880.blif" written by ABC on Wed Nov 25 17:32:53 2026
+.model c880.blif
+.inputs G1gat G8gat G13gat G17gat G26gat G29gat G36gat G42gat G51gat G55gat \
+ G59gat G68gat G72gat G73gat G74gat G75gat G80gat G85gat G86gat G87gat \
+ G88gat G89gat G90gat G91gat G96gat G101gat G106gat G111gat G116gat G121gat \
+ G126gat G130gat G135gat G138gat G143gat G146gat G149gat G152gat G153gat \
+ G156gat G159gat G165gat G171gat G177gat G183gat G189gat G195gat G201gat \
+ G207gat G210gat G219gat G228gat G237gat G246gat G255gat G259gat G260gat \
+ G261gat G267gat G268gat
+.outputs G388gat G389gat G390gat G391gat G418gat G419gat G420gat G421gat \
+ G422gat G423gat G446gat G447gat G448gat G449gat G450gat G767gat G768gat \
+ G850gat G863gat G864gat G865gat G866gat G874gat G878gat G879gat G880gat
+.names G29gat G42gat G75gat G388gat
+111 1
+.names G29gat G36gat G80gat G389gat
+111 1
+.names G29gat G36gat G42gat G390gat
+111 1
+.names G85gat G86gat G391gat
+11 1
+.names G1gat G8gat G13gat G17gat G418gat
+1111 1
+.names G390gat G1gat G13gat G17gat G26gat G419gat
+01111 0
+.names G59gat G75gat G80gat G420gat
+111 0
+.names G36gat G59gat G80gat G421gat
+111 0
+.names G36gat G42gat G59gat G422gat
+111 0
+.names G88gat G87gat G90gat G423gat
+-11 1
+1-1 1
+.names G390gat G1gat G13gat G17gat G26gat G446gat
+11111 0
+.names G1gat G26gat G51gat G447gat
+111 1
+.names new_n101 G29gat G68gat G448gat
+111 1
+.names G1gat G8gat G13gat G55gat new_n101
+1111 1
+.names new_n101 G59gat G68gat G74gat G449gat
+1111 1
+.names G88gat G87gat G89gat G450gat
+-11 1
+1-1 1
+.names new_n105 G111gat G116gat G135gat G767gat
+0001 1
+0010 1
+0100 1
+0111 1
+1000 1
+1011 1
+1101 1
+1110 1
+.names new_n106 G91gat G96gat G130gat new_n105
+0001 1
+0010 1
+0100 1
+0111 1
+1000 1
+1011 1
+1101 1
+1110 1
+.names G101gat G106gat G121gat G126gat new_n106
+0001 1
+0010 1
+0100 1
+0111 1
+1000 1
+1011 1
+1101 1
+1110 1
+.names new_n108 G183gat G189gat G207gat G768gat
+0001 1
+0010 1
+0100 1
+0111 1
+1000 1
+1011 1
+1101 1
+1110 1
+.names new_n109 G130gat G159gat G165gat new_n108
+0001 1
+0010 1
+0100 1
+0111 1
+1000 1
+1011 1
+1101 1
+1110 1
+.names G171gat G177gat G195gat G201gat new_n109
+0001 1
+0010 1
+0100 1
+0111 1
+1000 1
+1011 1
+1101 1
+1110 1
+.names G228gat new_n111 G261gat G219gat new_n126 G850gat
+--011 1
+--110 1
+-0--- 1
+1---1 1
+.names G210gat G121gat new_n112 new_n123 new_n111
+-001 1
+0-01 1
+.names G201gat G237gat G246gat new_n113 new_n112
+--10 1
+11-0 1
+.names new_n114 new_n119 new_n121 new_n113
+000 1
+.names new_n118 new_n117 new_n115 new_n116 G126gat new_n114
+--011 1
+01--1 1
+.names G42gat G59gat G75gat new_n115
+111 1
+.names G1gat G8gat G17gat G51gat new_n116
+1111 1
+.names G1gat G26gat G51gat G59gat G156gat new_n117
+11111 1
+.names G17gat G42gat new_n118
+00 1
+11 1
+.names new_n120 G17gat G1gat G153gat new_n119
+--01 1
+11-1 1
+.names G156gat G59gat G51gat G1gat G26gat new_n120
+-0111 1
+0-111 1
+.names G268gat G29gat G55gat G75gat new_n122 new_n121
+01111 1
+.names G1gat G26gat G51gat G80gat new_n122
+1111 1
+.names G255gat G267gat new_n124 G201gat new_n123
+--11 0
+11-- 0
+.names new_n101 new_n125 new_n124
+11 1
+.names G42gat G59gat G68gat G72gat G73gat new_n125
+11111 1
+.names new_n113 G201gat new_n126
+00 1
+11 1
+.names G228gat new_n128 new_n134 G219gat new_n133 G863gat
+--010 1
+--111 1
+-0--- 1
+1---1 1
+.names G237gat new_n130 G183gat new_n124 new_n129 new_n128
+--0-1 1
+-1-01 1
+0--01 1
+.names G210gat G106gat new_n130 G246gat new_n129
+--01 0
+11-- 0
+.names new_n132 G143gat G111gat new_n131 new_n121 new_n130
+----1 0
+--10- 0
+01--- 0
+.names new_n118 new_n117 new_n115 new_n116 new_n131
+--01 0
+01-- 0
+.names G17gat new_n120 G1gat new_n132
+-01 1
+0-1 1
+.names new_n130 G183gat new_n133
+00 1
+11 1
+.names new_n135 new_n136 new_n137 G195gat G189gat new_n134
+--000 1
+-1-00 1
+-10-0 1
+1---0 1
+1-00- 1
+11-0- 1
+110-- 1
+.names new_n132 G146gat G116gat new_n131 new_n121 new_n135
+----1 0
+--10- 0
+01--- 0
+.names new_n132 G149gat G121gat new_n131 new_n121 new_n136
+----1 0
+--10- 0
+01--- 0
+.names G201gat G261gat new_n121 new_n114 new_n119 new_n137
+-0000 0
+0-000 0
+00--- 0
+.names G228gat new_n139 new_n142 G219gat new_n143 G864gat
+--010 1
+--111 1
+-0--- 1
+1---1 1
+.names G210gat G111gat new_n140 new_n141 new_n139
+-001 1
+0-01 1
+.names G189gat G237gat G246gat new_n135 new_n140
+--10 1
+11-0 1
+.names G255gat G259gat new_n124 G189gat new_n141
+--11 0
+11-- 0
+.names new_n136 new_n137 G195gat new_n142
+-00 1
+1-0 1
+10- 1
+.names new_n135 G189gat new_n143
+00 1
+11 1
+.names G228gat new_n145 new_n137 G219gat new_n148 G865gat
+--011 1
+--110 1
+-0--- 1
+1---1 1
+.names G210gat G116gat new_n146 new_n147 new_n145
+-001 1
+0-01 1
+.names G195gat G237gat G246gat new_n136 new_n146
+--10 1
+11-0 1
+.names G255gat G260gat new_n124 G195gat new_n147
+--11 0
+11-- 0
+.names new_n136 G195gat new_n148
+00 1
+11 1
+.names new_n150 new_n160 G159gat G866gat
+-01 1
+0-1 1
+00- 1
+.names new_n151 new_n156 G165gat G171gat new_n158 new_n150
+--001 1
+-1-01 1
+-10-- 1
+1-0-1 1
+1-00- 1
+11--1 1
+11-0- 1
+.names new_n134 new_n152 G177gat G183gat new_n130 new_n151
+--001 1
+-1-01 1
+-10-- 1
+1-0-1 1
+1-00- 1
+11--1 1
+11-0- 1
+.names G106gat new_n131 new_n155 new_n153 new_n152
+-101 1
+0-01 1
+.names G152gat G138gat new_n154 G153gat new_n153
+--11 0
+11-- 0
+.names new_n120 G55gat new_n154
+11 1
+.names G268gat G17gat G29gat G75gat new_n122 new_n155
+01111 1
+.names G96gat new_n131 new_n155 new_n157 new_n156
+-101 1
+0-01 1
+.names G138gat G51gat new_n154 G146gat new_n157
+--11 0
+11-- 0
+.names G101gat new_n131 new_n155 new_n159 new_n158
+-101 1
+0-01 1
+.names G138gat G17gat new_n154 G149gat new_n159
+--11 0
+11-- 0
+.names G143gat new_n154 new_n155 new_n161 new_n160
+-001 1
+0-01 1
+.names G8gat G138gat new_n131 G91gat new_n161
+--01 0
+11-- 0
+.names G246gat new_n152 new_n166 new_n163 G874gat
+-101 0
+0-01 0
+.names G210gat G101gat G228gat new_n164 new_n165 new_n163
+----1 0
+--11- 0
+11--- 0
+.names new_n152 G177gat new_n164
+00 1
+11 1
+.names new_n152 G237gat new_n124 G177gat new_n165
+--11 1
+01-1 1
+.names new_n134 new_n130 G183gat new_n164 G219gat new_n166
+-0101 1
+-1011 1
+0-101 1
+00-01 1
+1-011 1
+11-11 1
+.names new_n168 new_n150 new_n160 G159gat G219gat G878gat
+-0011 1
+-0101 1
+-1001 1
+-1111 1
+0---- 1
+.names G246gat new_n160 new_n170 new_n169 new_n168
+-101 1
+0-01 1
+.names G210gat G268gat new_n160 G159gat G228gat new_n169
+--001 0
+--111 0
+11--- 0
+.names new_n160 G237gat new_n124 G159gat new_n170
+--11 1
+01-1 1
+.names new_n173 new_n172 new_n156 G165gat G219gat G879gat
+-0011 1
+-0101 1
+-1001 1
+-1111 1
+0---- 1
+.names new_n151 G171gat new_n158 new_n172
+-01 1
+1-1 1
+10- 1
+.names G237gat new_n156 G165gat new_n124 new_n174 new_n173
+--0-1 1
+-1-01 1
+0--01 1
+.names G228gat G246gat G165gat new_n156 new_n175 new_n174
+--010 1
+-0100 1
+0--10 1
+00--0 1
+.names G91gat G210gat new_n175
+11 1
+.names new_n177 new_n151 new_n158 G171gat G219gat G880gat
+-0011 1
+-0101 1
+-1001 1
+-1111 1
+0---- 1
+.names G237gat new_n158 G171gat new_n124 new_n178 new_n177
+--0-1 1
+-1-01 1
+0--01 1
+.names G228gat G246gat G171gat new_n158 new_n179 new_n178
+--010 1
+-0100 1
+0--10 1
+00--0 1
+.names G96gat G210gat new_n179
+11 1
+.end

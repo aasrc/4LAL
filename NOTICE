@@ -1,0 +1,30 @@
+aasrc/4LAL
+Copyright 2022-2026 Zettaflops LLC.
+
+Licensed under the Apache License, Version 2.0 (the file LICENSE), except for the files listed below.
+
+Files with their own terms:
+
+* common/sky130_fd_pr__nfet_01v8__tt.hoisted.spice, common/sky130_fd_pr__pfet_01v8__tt.hoisted.spice
+  From the SkyWater SKY130 PDK. Copyright 2020 The SkyWater PDK Authors. Licensed under the Apache License,
+  Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Modified by Zettaflops LLC: the model cards were
+  moved out of the device subcircuits ("hoisted"), which makes ngspice build a deck much faster. Each file states the
+  change below its license header.
+* common/th_template.cir
+  May be freely distributed.
+
+common/2L.cir is Zettaflops' 2LAL library clipped to the two cells the decks here use (PASS, PHAS2) and the wiring of the
+power clocks; the rest of that library is not part of this repository.
+
+The benchmark circuits' published descriptions (BLIF) are not included. tools/fetch_bench.py downloads them from
+P. Fiser's benchmark collection (https://ddd.fit.cvut.cz/www/prj/Benchmarks/) and checks them against
+tools/SHA256SUMS. The circuits in benchmarks/ were synthesized from them, and benchmarks/aig/ (and-inverter graphs) and
+benchmarks/mapped/ (their mappings into functions of up to five inputs) are derived from them by Yosys/ABC. The twenty
+circuits of [Zulehner-19]'s Table 1 come from the LGSynth91 and IWLS93 collections (MCNC) and from ISCAS-85, which are
+distributed for research and benchmarking without a stated license. The 74181 (ti74181) is made by tools/make_ti74181.py
+from the ISCAS high-level models of Hansen, Yalcin and Hayes (1999), which "may be copied and used for research". The
+multiply-accumulate circuits (mac*) are made here by tools/make_mac.py. The license of this repository covers our work in
+the derived files, not the benchmark functions themselves.
+
+Written by Erik DeBenedictis, Zettaflops LLC, with Claude (Anthropic), an AI model, as collaborator. Claude wrote
+most of the Python code. Codex (OpenAI), an AI model, reviewed the documents and drafted a user tutorial before release.

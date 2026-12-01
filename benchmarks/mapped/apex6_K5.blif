@@ -1,0 +1,655 @@
+# Benchmark "top" written by ABC on Thu Nov 26 00:25:33 2026
+.model top
+.inputs txwrd3 a qpr4 txwrd2 b i1zzz0 txwrd5 c p1zzz0 txwrd4 xzfs i1zzz2 \
+ i2zzz1 p1zzz1 p2zzz0 qpr1 i1zzz1 i2zzz0 p1zzz2 p2zzz1 qpr0 i1zzz4 i2zzz3 \
+ infin p1zzz3 p2zzz2 qpr3 txwrd1 vybb1 i1zzz3 i2zzz2 p1zzz4 p2zzz3 qpr2 \
+ txwrd0 vybb0 comppar psrw xz323 cbt2 mmerr ryz xz324 esrsum v1zzz7 v2zzz6 \
+ xz161 pfin stw_n v2zzz7 vzzze xz162 xz320 cbt1 slad0 v1zzz5 v2zzz4 xz163 \
+ xz321 cbt0 slad1 v1zzz6 v2zzz5 xz322 pybb5 slad2 txwrd14 v1zzz3 v2zzz2 \
+ xz160_n pybb4 slad3 txwrd13 v1zzz4 v2zzz3 iclr pybb3 rptwin txwrd12 v1zzz1 \
+ v2zzz0 pybb2 txwrd11 v1zzz2 v2zzz1 axz1 inzzze axz0 pybb8 v1zzz0 inybb8 \
+ pybb7 xzfr0 enwin ofs1 pybb6 pzzze txmess_n txwrd15 xzfr1 i1zzz6 i2zzz5 \
+ inybb6 ofs2 p1zzz5 p2zzz4 rxz0 i1zzz5 i2zzz4 inybb7 p1zzz6 p2zzz5 rpten \
+ rxz1 i2zzz7 inybb4 p1zzz7 p2zzz6 i1zzz7 i2zzz6 inybb5 p2zzz7 inybb2 pybb1 \
+ txwrd7 txwrd10 inybb3 pybb0 txwrd6 inybb0 txwrd9 inybb1 psync txwrd8 vfin
+.outputs i1zzz0_p v1zzz0_p i1zzz3_p i2zzz2_p txwrd8_p v1zzz2_p v2zzz1_p \
+ i1zzz4_p i2zzz3_p stw_f txwrd9_p v1zzz1_p v2zzz0_p xz163_p c_p enwin_p \
+ i1zzz1_p i2zzz0_p txwrd6_p v1zzz4_p v2zzz3_p i1zzz2_p i2zzz1_p txwrd7_p \
+ v1zzz3_p v2zzz2_p p1zzz4_p p2zzz3_p xz162_p b_p p1zzz3_p p2zzz2_p p1zzz2_p \
+ p2zzz1_p xzfr1_p p1zzz1_p p2zzz0_p txwrd14_p xz161_p a_p p1zzz0_p axz0_p \
+ txwrd15_p axz1_p td_p fsesr_p rptwin_p txwrd12_p txwrd11_p xz322_p \
+ p2zzz7_p txwrd13_p xz324_p xzfs_p p1zzz7_p p2zzz6_p xzfr0_p p1zzz6_p \
+ p2zzz5_p rxz1_p comppar_p ofs2_p p1zzz5_p p2zzz4_p rxz0_p xz323_p i1zzz7_p \
+ i2zzz6_p ofs1_p ryz_p sbuff txwrd4_p v1zzz6_p v2zzz5_p xz160_f xz320_p \
+ i2zzz7_p txwrd5_p v1zzz5_p v2zzz4_p i1zzz5_p i2zzz4_p qpr4_p txwrd2_p \
+ v2zzz7_p i1zzz6_p i2zzz5_p txwrd3_p v1zzz7_p v2zzz6_p qpr2_p txwrd0_p \
+ qpr3_p txwrd1_p xz321_p qpr0_p qpr1_p txmess_f txwrd10_p
+.names inybb1 i1zzz0 inzzze inybb0 ryz i1zzz0_p
+-1-00 1
+-11-0 1
+1-010 1
+.names v1zzz1 v1zzz0 vzzze vybb0 ryz v1zzz0_p
+-1-00 1
+-11-0 1
+1-010 1
+.names inybb4 i1zzz3 inzzze inybb0 ryz i1zzz3_p
+-1-00 1
+-11-0 1
+1-010 1
+.names inybb3 i2zzz2 inzzze inybb0 ryz i2zzz2_p
+-1-00 1
+-10-0 1
+1-110 1
+.names ryz infin i2zzz0 new_n241 txwrd8_p
+---0 1
+011- 1
+.names p2zzz0 new_n242 infin ryz pfin new_n241
+-0000 0
+1-001 0
+.names txwrd8 txwrd9 v2zzz0 new_n243 vfin new_n242
+--0-1 1
+-0-10 1
+0--00 1
+.names c b txmess_n new_n243
+-10 1
+1-0 1
+.names v1zzz3 v1zzz2 vzzze vybb0 ryz v1zzz2_p
+-1-00 1
+-11-0 1
+1-010 1
+.names v2zzz2 v2zzz1 vybb0 vzzze ryz v2zzz1_p
+-1-00 1
+-10-0 1
+1-110 1
+.names inybb5 i1zzz4 inzzze inybb0 ryz i1zzz4_p
+-1-00 1
+-11-0 1
+1-010 1
+.names inybb4 i2zzz3 inzzze inybb0 ryz i2zzz3_p
+-1-00 1
+-10-0 1
+1-110 1
+.names new_n249 vfin new_n250 ryz stw_f
+---1 1
+001- 1
+.names txmess_n axz1 axz0 a stw_n new_n249
+----1 0
+0111- 0
+.names infin pfin new_n250
+00 1
+.names i2zzz1 new_n252 ryz infin txwrd9_p
+-000 1
+1-01 1
+.names txwrd10 p2zzz1 new_n253 pfin new_n254 new_n252
+--001 1
+-0-11 1
+0--01 1
+.names vfin new_n243 new_n253
+01 1
+.names new_n243 txwrd9 v2zzz1 pfin vfin new_n254
+--101 0
+01-00 0
+.names v1zzz2 v1zzz1 vzzze vybb0 ryz v1zzz1_p
+-1-00 1
+-11-0 1
+1-010 1
+.names v2zzz1 v2zzz0 vybb0 vzzze ryz v2zzz0_p
+-1-00 1
+-10-0 1
+1-110 1
+.names new_n258 xz162 xz163 new_n260 xz163_p
+-011 1
+0-11 1
+1101 1
+.names xz160_n xz161 xz320 new_n259 new_n258
+0111 1
+.names xz323 xz324 xz321 xz322 new_n259
+1111 1
+.names iclr psync new_n260
+00 1
+.names qpr3 new_n262 ryz c c_p
+-001 1
+0100 1
+1-01 1
+.names new_n263 txmess_n new_n264 new_n262
+001 1
+.names cbt1 cbt0 cbt2 qpr4 new_n263
+---1 0
+001- 0
+.names qpr1 qpr0 qpr2 new_n264
+011 1
+.names xzfs psync enwin iclr new_n266 enwin_p
+--101 1
+11-01 1
+.names ofs2 ofs1 psrw new_n266
+-01 1
+0-1 1
+.names inybb2 i1zzz1 inzzze inybb0 ryz i1zzz1_p
+-1-00 1
+-11-0 1
+1-010 1
+.names inybb1 i2zzz0 inzzze inybb0 ryz i2zzz0_p
+-1-00 1
+-10-0 1
+1-110 1
+.names ryz infin i1zzz6 new_n270 txwrd6_p
+---0 1
+011- 1
+.names p1zzz6 new_n271 ryz infin pfin new_n270
+-0000 0
+1-001 0
+.names txwrd6 txwrd7 v1zzz6 new_n243 vfin new_n271
+--0-1 1
+-0-10 1
+0--00 1
+.names v1zzz5 v1zzz4 vzzze vybb0 ryz v1zzz4_p
+-1-00 1
+-11-0 1
+1-010 1
+.names v2zzz4 v2zzz3 vybb0 vzzze ryz v2zzz3_p
+-1-00 1
+-10-0 1
+1-110 1
+.names inybb3 i1zzz2 inzzze inybb0 ryz i1zzz2_p
+-1-00 1
+-11-0 1
+1-010 1
+.names inybb2 i2zzz1 inzzze inybb0 ryz i2zzz1_p
+-1-00 1
+-10-0 1
+1-110 1
+.names new_n277 ryz new_n250 new_n278 txwrd7_p
+---0 1
+001- 1
+.names txwrd7 txwrd8 v1zzz7 new_n243 vfin new_n277
+--0-1 1
+-0-10 1
+0--00 1
+.names pfin p1zzz7 i1zzz7 ryz infin new_n278
+--101 0
+11-00 0
+.names v1zzz4 v1zzz3 vzzze vybb0 ryz v1zzz3_p
+-1-00 1
+-11-0 1
+1-010 1
+.names v2zzz3 v2zzz2 vybb0 vzzze ryz v2zzz2_p
+-1-00 1
+-10-0 1
+1-110 1
+.names pybb5 p1zzz4 pzzze pybb0 ryz p1zzz4_p
+-1-00 1
+-11-0 1
+1-010 1
+.names pybb4 p2zzz3 pzzze pybb0 ryz p2zzz3_p
+-1-00 1
+-10-0 1
+1-110 1
+.names new_n258 xz162 new_n260 xz162_p
+011 1
+101 1
+.names qpr3 new_n285 new_n286 ryz b b_p
+-0-01 1
+0-001 1
+01100 1
+.names qpr4 txmess_n new_n264 new_n285
+001 1
+.names cbt0 cbt1 cbt2 new_n286
+-11 1
+1-1 1
+.names pybb4 p1zzz3 pzzze pybb0 ryz p1zzz3_p
+-1-00 1
+-11-0 1
+1-010 1
+.names pybb3 p2zzz2 pzzze pybb0 ryz p2zzz2_p
+-1-00 1
+-10-0 1
+1-110 1
+.names pybb3 p1zzz2 pzzze pybb0 ryz p1zzz2_p
+-1-00 1
+-11-0 1
+1-010 1
+.names pybb2 p2zzz1 pzzze pybb0 ryz p2zzz1_p
+-1-00 1
+-10-0 1
+1-110 1
+.names xzfr0 new_n292 new_n294 new_n260 xzfr1 xzfr1_p
+--1-0 1
+-0-11 1
+0--11 1
+.names new_n259 new_n293 xz320 new_n292
+111 1
+.names xz161 xz162 xz163 xz160_n new_n293
+0001 1
+.names new_n259 new_n260 new_n293 xz320 xzfr0 new_n294
+11111 1
+.names pybb2 p1zzz1 pzzze pybb0 ryz p1zzz1_p
+-1-00 1
+-11-0 1
+1-010 1
+.names pybb1 p2zzz0 pzzze pybb0 ryz p2zzz0_p
+-1-00 1
+-10-0 1
+1-110 1
+.names infin ryz pfin p2zzz6 new_n298 txwrd14_p
+----0 1
+0011- 1
+.names pfin new_n299 i2zzz6 ryz infin new_n298
+--101 0
+00-00 0
+.names txwrd14 txwrd15 v2zzz6 new_n243 vfin new_n299
+--0-1 1
+-0-10 1
+0--00 1
+.names xz160_n new_n259 xz320 xz161 new_n260 xz161_p
+--011 1
+-0-11 1
+01101 1
+1--11 1
+.names txmess_n new_n302 a ryz a_p
+--10 1
+01-0 1
+.names b cbt2 qpr4 qpr3 new_n264 new_n302
+--101 1
+-0-01 1
+1-011 1
+.names pybb1 p1zzz0 pzzze pybb0 ryz p1zzz0_p
+-1-00 1
+-11-0 1
+1-010 1
+.names new_n305 txmess_n ryz axz0 axz0_p
+-101 1
+0000 1
+1-01 1
+.names new_n302 a new_n305
+00 1
+.names i2zzz7 new_n307 ryz infin txwrd15_p
+-000 1
+1-01 1
+.names pfin new_n308 txwrd15 new_n309 new_n307
+---0 0
+011- 0
+.names new_n243 vfin new_n308
+00 1
+.names v2zzz7 vfin p2zzz7 pfin new_n309
+--11 0
+11-0 0
+.names new_n305 txmess_n axz0 ryz axz1 axz1_p
+--001 1
+-1-01 1
+00100 1
+1--01 1
+.names new_n320 new_n317 new_n321 new_n312 ryz td_p
+---10 1
+--1-0 1
+11--0 1
+.names new_n313 rptwin txmess_n new_n312
+000 1
+.names b c txwrd0 new_n316 new_n314 new_n313
+---00 1
+--0-0 1
+00--0 1
+.names mmerr axz0 new_n315 axz1 a new_n314
+--111 1
+01-01 1
+.names esrsum comppar axz0 new_n315
+-01 1
+1-0 1
+.names axz1 axz0 a new_n316
+--0 1
+00- 1
+.names new_n319 new_n318 qpr4 qpr3 new_n317
+-100 1
+1-00 1
+.names slad1 slad0 qpr1 qpr0 qpr2 new_n318
+-1011 1
+1-001 1
+.names slad3 slad2 qpr2 qpr0 qpr1 new_n319
+-1011 1
+1-001 1
+.names b c new_n316 txmess_n rptwin new_n320
+---10 1
+001-0 1
+.names esrsum rxz1 rxz0 rpten rptwin new_n321
+00111 1
+11011 1
+.names ofs1 ofs2 xzfr1 iclr fsesr_p
+--10 1
+11-0 1
+.names new_n324 ryz rptwin_p
+00 1
+.names rxz0 rxz1 rptwin new_n332 new_n325 new_n324
+--000 1
+11-00 1
+.names new_n326 new_n329 new_n331 xz320 xz321 new_n325
+11111 1
+.names slad3 xz163 xz324 new_n327 new_n328 new_n326
+-1111 1
+0-111 1
+.names slad3 xz163 slad2 xz162 new_n327
+--01 0
+01-- 0
+.names slad1 xz161 enwin new_n328
+-01 1
+1-1 1
+.names xz162 slad2 new_n330 slad0 xz160_n new_n329
+-0001 1
+-0010 1
+1-001 1
+1-010 1
+.names xz161 slad1 new_n330
+01 1
+.names xz323 xz322 new_n331
+11 1
+.names slad0 slad1 new_n333 new_n332
+001 1
+.names slad2 slad3 xzfs psync new_n333
+0011 1
+.names new_n335 ryz txwrd12_p
+00 1
+.names p2zzz4 new_n336 i2zzz4 pfin infin new_n335
+--0-1 1
+-1-00 1
+0--10 1
+.names txwrd12 txwrd13 v2zzz4 new_n243 vfin new_n336
+--0-1 1
+-0-10 1
+0--00 1
+.names new_n338 ryz txwrd11_p
+00 1
+.names p2zzz3 new_n339 i2zzz3 pfin infin new_n338
+--0-1 1
+-1-00 1
+0--10 1
+.names txwrd11 txwrd12 v2zzz3 new_n243 vfin new_n339
+--0-1 1
+-0-10 1
+0--00 1
+.names xz320 xz321 xz322 new_n260 xz322_p
+-011 1
+0-11 1
+1101 1
+.names pybb8 p2zzz7 pzzze pybb0 ryz p2zzz7_p
+-1-00 1
+-10-0 1
+1-110 1
+.names infin ryz pfin p2zzz5 new_n343 txwrd13_p
+----0 1
+0011- 1
+.names pfin new_n344 i2zzz5 ryz infin new_n343
+--101 0
+00-00 0
+.names txwrd13 txwrd14 v2zzz5 new_n243 vfin new_n344
+--0-1 1
+-0-10 1
+0--00 1
+.names new_n331 xz320 xz321 xz324 new_n260 xz324_p
+--011 1
+-0-11 1
+0--11 1
+11101 1
+.names psync xzfs iclr new_n266 xzfs_p
+-101 1
+1-01 1
+.names pybb8 p1zzz7 pzzze pybb0 ryz p1zzz7_p
+-1-00 1
+-11-0 1
+1-010 1
+.names pybb7 p2zzz6 pzzze pybb0 ryz p2zzz6_p
+-1-00 1
+-10-0 1
+1-110 1
+.names new_n292 xzfr0 new_n260 xzfr0_p
+011 1
+101 1
+.names pybb7 p1zzz6 pzzze pybb0 ryz p1zzz6_p
+-1-00 1
+-11-0 1
+1-010 1
+.names pybb6 p2zzz5 pzzze pybb0 ryz p2zzz5_p
+-1-00 1
+-10-0 1
+1-110 1
+.names iclr new_n362 new_n353 rxz0 rxz1 rxz1_p
+--1-1 1
+-1-10 1
+0--01 1
+.names new_n354 iclr xz320_p rptwin new_n353
+--10 1
+00-0 1
+.names new_n355 new_n356 new_n357 new_n358 new_n360 new_n354
+00111 1
+.names xz160_n new_n259 new_n328 slad0 new_n355
+---0 0
+011- 0
+.names slad1 new_n333 xz160_n slad0 new_n259 new_n356
+---11 0
+--1-1 0
+01--- 0
+.names new_n333 xz161 enwin slad1 new_n357
+-010 1
+-111 1
+1--0 1
+.names psync xz320 new_n327 new_n359 new_n358
+--11 1
+-11- 1
+1--1 1
+.names slad0 slad1 xzfs new_n359
+001 1
+.names slad3 slad2 xz162 xz163 xz320 new_n360
+-0011 1
+0-101 1
+00--- 1
+11111 1
+.names xz320 new_n260 xz320_p
+01 1
+.names new_n332 new_n325 rptwin iclr new_n362
+---1 0
+000- 0
+.names new_n364 ryz comppar_p
+00 1
+.names new_n316 new_n365 txmess_n comppar new_n366 new_n364
+--101 1
+-0011 1
+-1-01 1
+0-0-1 1
+.names new_n317 txwrd0 b c new_n365
+-0-1 1
+-01- 1
+0-00 1
+.names txmess_n axz1 axz0 new_n367 a new_n366
+---01 0
+011-1 0
+.names txmess_n new_n368 comppar esrsum axz1 new_n367
+--101 0
+-0--- 0
+0-011 0
+.names txmess_n mmerr comppar axz0 new_n368
+-111 0
+0001 0
+.names iclr ofs1 ofs2_p
+01 1
+.names pybb6 p1zzz5 pzzze pybb0 ryz p1zzz5_p
+-1-00 1
+-11-0 1
+1-010 1
+.names pybb5 p2zzz4 pzzze pybb0 ryz p2zzz4_p
+-1-00 1
+-10-0 1
+1-110 1
+.names new_n362 new_n353 rxz0 rxz0_p
+-11 1
+1-0 1
+.names xz320 xz321 xz322 xz323 new_n260 xz323_p
+--011 1
+-0-11 1
+0--11 1
+11101 1
+.names inybb8 i1zzz7 inzzze inybb0 ryz i1zzz7_p
+-1-00 1
+-11-0 1
+1-010 1
+.names inybb7 i2zzz6 inzzze inybb0 ryz i2zzz6_p
+-1-00 1
+-10-0 1
+1-110 1
+.names iclr psync ofs1_p
+01 1
+.names txmess_n axz1 axz0 a iclr ryz_p
+----1 1
+0111- 1
+.names rptwin txmess_n sbuff
+01 0
+.names ryz infin i1zzz4 new_n380 txwrd4_p
+---0 1
+011- 1
+.names p1zzz4 new_n381 infin ryz pfin new_n380
+-0000 0
+1-001 0
+.names txwrd4 txwrd5 v1zzz4 new_n243 vfin new_n381
+--0-1 1
+-0-10 1
+0--00 1
+.names v1zzz7 v1zzz6 vzzze vybb0 ryz v1zzz6_p
+-1-00 1
+-11-0 1
+1-010 1
+.names v2zzz6 v2zzz5 vybb0 vzzze ryz v2zzz5_p
+-1-00 1
+-10-0 1
+1-110 1
+.names new_n259 xz320 xz160_n new_n260 xz160_f
+-011 1
+0-11 1
+1101 1
+.names inybb8 i2zzz7 inzzze inybb0 ryz i2zzz7_p
+-1-00 1
+-10-0 1
+1-110 1
+.names ryz infin i1zzz5 new_n387 txwrd5_p
+---0 1
+011- 1
+.names p1zzz5 new_n388 ryz infin pfin new_n387
+-0000 0
+1-001 0
+.names txwrd5 txwrd6 v1zzz5 new_n243 vfin new_n388
+--0-1 1
+-0-10 1
+0--00 1
+.names v1zzz6 v1zzz5 vzzze vybb0 ryz v1zzz5_p
+-1-00 1
+-11-0 1
+1-010 1
+.names v2zzz5 v2zzz4 vybb0 vzzze ryz v2zzz4_p
+-1-00 1
+-10-0 1
+1-110 1
+.names inybb6 i1zzz5 inzzze inybb0 ryz i1zzz5_p
+-1-00 1
+-11-0 1
+1-010 1
+.names inybb5 i2zzz4 inzzze inybb0 ryz i2zzz4_p
+-1-00 1
+-10-0 1
+1-110 1
+.names new_n394 qpr3 qpr2 ryz qpr4 qpr4_p
+--001 1
+-0-01 1
+0--01 1
+11100 1
+.names new_n395 qpr1 new_n394
+11 1
+.names vfin txmess_n new_n250 qpr0 new_n395
+---0 0
+011- 0
+.names i1zzz2 new_n397 ryz infin txwrd2_p
+-000 1
+1-01 1
+.names p1zzz2 txwrd3 new_n253 pfin new_n398 new_n397
+--001 1
+-0-01 1
+0--11 1
+.names new_n243 txwrd2 v1zzz2 pfin vfin new_n398
+--101 0
+01-00 0
+.names vybb1 v2zzz7 vybb0 vzzze ryz v2zzz7_p
+-1-00 1
+-10-0 1
+1-110 1
+.names inybb7 i1zzz6 inzzze inybb0 ryz i1zzz6_p
+-1-00 1
+-11-0 1
+1-010 1
+.names inybb6 i2zzz5 inzzze inybb0 ryz i2zzz5_p
+-1-00 1
+-10-0 1
+1-110 1
+.names ryz i1zzz3 infin new_n403 txwrd3_p
+---0 1
+011- 1
+.names p1zzz3 new_n404 infin ryz pfin new_n403
+-0000 0
+1-001 0
+.names txwrd3 txwrd4 v1zzz3 new_n243 vfin new_n404
+--0-1 1
+-0-10 1
+0--00 1
+.names vybb1 v1zzz7 vzzze vybb0 ryz v1zzz7_p
+-1-00 1
+-11-0 1
+1-010 1
+.names v2zzz7 v2zzz6 vybb0 vzzze ryz v2zzz6_p
+-1-00 1
+-10-0 1
+1-110 1
+.names ryz new_n394 qpr2 qpr2_p
+001 1
+010 1
+.names new_n409 ryz txwrd0_p
+00 1
+.names p1zzz0 new_n410 i1zzz0 pfin infin new_n409
+--0-1 1
+-1-00 1
+0--10 1
+.names txwrd0 txwrd1 v1zzz0 new_n243 vfin new_n410
+--0-1 1
+-0-10 1
+0--00 1
+.names new_n394 qpr2 ryz qpr3 qpr3_p
+-001 1
+0-01 1
+1100 1
+.names i1zzz1 new_n413 ryz infin txwrd1_p
+-000 1
+1-01 1
+.names txwrd1 p1zzz1 new_n308 pfin new_n414 new_n413
+--001 1
+-0-11 1
+0--01 1
+.names txwrd2 new_n243 v1zzz1 pfin vfin new_n414
+--101 0
+11-00 0
+.names xz320 xz321 new_n260 xz321_p
+011 1
+101 1
+.names vfin new_n250 txmess_n ryz qpr0 qpr0_p
+--000 1
+-0-00 1
+01101 1
+1--00 1
+.names ryz new_n395 qpr1 qpr1_p
+001 1
+010 1
+.names vfin txmess_n new_n250 ryz txmess_f
+---1 1
+011- 1
+.names new_n420 ryz txwrd10_p
+00 1
+.names p2zzz2 new_n421 i2zzz2 pfin infin new_n420
+--0-1 1
+-1-00 1
+0--10 1
+.names txwrd10 txwrd11 v2zzz2 new_n243 vfin new_n421
+--0-1 1
+-0-10 1
+0--00 1
+.end

@@ -1,0 +1,4 @@
+out/
+benchmarks/blif/
+__pycache__/
+common/th.cir

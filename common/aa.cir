@@ -1,0 +1,533 @@
+*  aa.cir -- the deck framework every bench in this repository includes ($ run with ngspice -b <bench>.cir)
+* A bench sets its .param line (M, Vp, the clock frequency in xl/xn/xh, periods, ...), includes this file first, then 2L.cir
+* and its cell libraries, and aaend.cir last. This file decodes the parameters, defines the transistor models and the nFET
+* and pFET wrappers every cell uses (the last digit of M selects the model: 5 is Sky130), the DC supplies and the four power
+* clocks, the energy meters, and the ngspice control script that runs the bench and its checks and reports. It includes
+* th.cir, the per-machine settings (copy th_template.cir to th.cir and edit it).
+* Clipped for aasrc/4LAL from Zettaflops' adiabatic analysis framework: every live line kept as it is, the comments and the
+* catalog of earlier runs left out. Copyright 2022-2026 Zettaflops LLC. Licensed under the Apache License, Version 2.0
+* (see LICENSE and NOTICE).
+
+.param xvar=2 yvar=1                                        $ dummy variables that may be needed during setup before the first iteration
+.param yb0='yvar-2*floor(yvar/2)'                           $ yvar decoded into bits, for the applications' <line>ini (moved from 2L.cir 10/1/26)
+.param yb1='floor(yvar/2)-2*floor(yvar/4)'
+.param yb2='floor(yvar/4)-2*floor(yvar/8)'
+
+.param Hzx=xvar
+.param sine=(Hzx<0)?0:1                                     $ 0 rectangular clocks 1 delayed sine wave clocks (FIG1 set to 1)
+.param flag4lc=0                                            $ enable 4lc resonator (FIG1 set to 1)
+.param d4lc=xvar                                            $ sweep "top off resistor"; see code for 2-point drive
+
+.param Hz=abs(Hzx)
+.param MD=M%10                                              $ 1's digit
+.param NNCtl=(CKT=4||CKT=5)?1:0
+.param mn=1 mp=(MD=2||CKT=1||CKT=2||CKT=3||NNCtl=1)?1:2     $ nFET and pFET widths as multiples of minimum widths, the multiple depending on the simulation circuit
+.param Wd=(CKT=0&&MD<4)?4:1
+.param period = (MD=2)?100u:int(1e9/Hz+.33)/1e9             $ 1/Hz rounded to nearest 1 ns
+.param tstep=(MD=2)?25NS*period/10u*periods/20:(CKT=0||CKT=2)?period/8/10:period/8/(NNCtl=0?200:25)  $ MD=2 compatibility mode; full circuit 10 divisions per ramp
+.param CT=(MD=2 || MD=6)?10n:.1n                            $ CMOS transition time
+.if (T!=27)
+.temp 'T'
+.endif
+
+*** COMMANDS THAT INCLUDE THE CIRCUITS TO SIMULATE
+
+.inc ar.cir                                                 $ change this name to include a different CMOS circuit (for comparison)
+
+*** DEVICE MODELS
+.MODEL PBSIM3 pmos(LEVEL=49 version=3.3.0)                  $ MD=2 MD=3: default BSIM 3.3 model
+.MODEL NBSIM3 nmos(LEVEL=49 version=3.3.0)                  $ MD=2 MD=3: At 9v, the 1/2CV2 jump is 2.8e-9 (3e-7 time) -> 69 pF; 69 pF/400 -> .17 pF/gate as defined
+
+.inc sky130_fd_pr__nfet_01v8__tt.hoisted.spice
+.inc sky130_fd_pr__pfet_01v8__tt.hoisted.spice
+
+*** INTERFACE FROM CIRCUIT UNDER TEST TO DEVICE MODELS
+
+.subckt nFET nd ng ns nb n=1 m=1                            $ wrapper for nFETs of various models
+.if (MD=2)                                                  $ MD=2
+m02 nd ng ns nb NBSIM3 l='n*ll' w='m*mn*ww*wX'              $ ignore Ps and Pd due to insure compatibility
+.elseif (MD=3)                                              $ MD=3
+m03 nd ng ns nb NBSIM3 m='m*wX' l='n*ll' w='mn*ww' Ps='n*ll+mn*ww' Pd='n*ll+mn*ww'
+.elseif (MD=4)
+m04 nd ng ns nb NBSIM4 m='m*wX' l='n*ll' w='mn*ww' $ Ps='n*ll+mn*ww' Pd='n*ll+mn*ww'
+.elseif (MD=5)
+xM05 nd ng ns nb sky130_fd_pr__nfet_01v8 m='m*wX*mn' l='ll' w='ww' as='ww*ll*1.77' ad='ww*ll*1.77' ps='(ww+ll)*2.4' pd='(ww+ll)*2.4'    $ Sky_COMMENTOUT
+.endif
+.ends
+
+.subckt pFET nd ng ns nb n=1 m=1                            $ wrapper for pFETs of various models
+.if (MD=2)                                                  $ MD=2
+m02 nd ng ns nb PBSIM3 l='n*ll' w='m*mp*ww*wX'              $ ignore Ps and Pd due to insure compatibility
+.elseif (MD=3)                                              $ MD=3
+m03 nd ng ns nb PBSIM3 m='m*wX' l='n*ll' w='mp*ww' Ps='n*ll+mp*ww' Pd='n*ll+mp*ww'
+.elseif (MD=4)                                              $ MD=4
+m04 nd ng ns nb PBSIM4 m='m*wX' l='n*ll' w='mp*ww' $ Ps='n*ll+m*mp*ww*wX' Pd='n*ll+m*mp*ww*wX'
+.elseif (MD=5)
+xM05 nd ng ns nb sky130_fd_pr__pfet_01v8 m='m*wX*mp' l='ll' w='ww' as='ww*ll*1.77' ad='ww*ll*1.77' ps='(ww+ll)*2.4' pd='(ww+ll)*2.4'    $ Sky_COMMENTOUT
+.endif
+.ends
+
+*** DC POWER
+.param gg= 0V
+.param vv= Vp
+
+VVQ   61 0 DC 'vv'
+.if (MD=6)
+VNQ   62 0 DC '0'                                           $  COMPAT_COMMENTIN nfet bias in CMOS
+VPQ   63 0 DC 'vv'                                          $  COMPAT_COMMENTIN pfet bias in CMOS
+.endif
+VGP   70 0 DC 'gg'
+VVP   71 0 DC 'vv'
+
+*** AC POWER-CLOCKS -- 8 clock phases [Complexity Fig. 4b]
+
+.param SWmm=.5e-12                                          $ Sky130 has 46f/um^2 metal-to-metal capacitance; backsolving from a 100 W CMOS chip gives 2.5e-12
+.param Ctt=.8e-10                                           $ capacitance cumulative over all phases, divide by four for loading on each phase
+.param Ae=.25e-4*1e12                                       $ four times this value is the area of a 1 cm x 1 cm chip in square microns
+
+.param f4lc='Hz'                                            $ target oscillation frequency
+.param C4lc='Ctt/4'                                         $ specified capacitor value
+.param k4lc=.5                                              $ Difference in computed L value depending on the resonator circuit
+.param L4lc='k4lc*(2*3.14159265*f4lc)^-2/C4lc'              $ inductance computed so the LC circuit oscillates at frequency f4lc
+.param V4lc='Vp/2'                                          $ peak oscillation value at initial conditions (divide peak-to-peak value by 2)
+.param E4lc='.5*C4lc*V4lc^2'                                $ max energy in the capacitor
+.param Iv4lc='sqrt(2*E4lc/C4lc)'                            $ initial condition for capacitor so that oscillation has the correct voltage
+.param Ic4lc='sqrt(2*E4lc/L4lc)'                            $ initial condition for inductor so that oscillation has the correct voltage
+.param TS4lc='10.004u*1e4/Hz'
+.param TD4lc='2u*1e4/Hz'
+.param PARAM14lc='.5*Vp/9.99'
+
+.param R4I = .005                                           $ coil is 1 in cm diameter, radius is 5 mm
+.param L4I = .02                                            $ coil is 2 cm in length
+.param u04I = 4*3.14159*1e-7                                $ permeability of free space
+.param Trn = sqrt(L4lc*l4I/u04I/(3.14159*R4I^2))            $ Compute the number of turns of the inductor
+
+.param THDo = .015                                          $ Geometry of coil, irrespective of wire size; diameter of outside MAY OVERRIDE
+.param THDi = .0063                                         $ Diameter of inside MAY OVERRIDE
+.param THDa = '(THDo+THDi)/2'                               $ Diameter, average
+.param THro = '(THDo-THDi)/2/THDa'
+.param THle = 'LN(2.07/THro)+.18*THro+.13*THro^2'           $ a complicated log experession
+
+.param THN = 10                                             $ Use turns in coil to compute inductance; this is the number of turns MAY NOT NEED THIS LINE
+.param THl = '.635*u04I*THN^2*THDa*THle'                    $ Inductance computed from geometry and turns MAY NOT NEED THIS LINE
+
+.param THl2 = 'L4lc'                                        $ Use inductance to compute turns in coil MAY OVERRIDE
+.param TWN = sqrt(THl2/(.635*u04I*THDa*THle))               $ Turns computed from inductance
+
+.param TWs = 15u                                            $ Wire computations; spacer width MAY OVERRIDE
+.param TW1 = '(THDo-THDi)-2*(TWN-1)*TWs'                    $ After removing the space between wires, 2N wires must fit in this distance
+.param TWw = 'TW1/(2*TWN)'                                  $ Thickness of each wire
+.param TWX = 'TWw/300u*.64'
+
+.param SQlw = .8u                                           $ HKI min width and square edge
+.param SQiq = 8.5e-12                                       $ inductance per square in Henrys
+.param SWVp = Vp                                            $ power supply voltage
+.param SIeg = sqrt(4*Ae)*1e-6                               $ chosen edge size of chip
+.param SIHz = Hz                                            $ chosen operating frequency
+
+.param SIsu = 1u                                            $ HKI layer spacing (move up)
+.param SIil = 1e-12/(SQlw*(SQlw+SIsu))
+.param SIin = SQiq*SIil                                     $ inductance per 1 um x 1 um area
+.param SILs = L4LC/SIin                                     $ total inductor area
+.param SICs = C4lc/SWmm                                     $ total capacitor area
+.param SIRp = sqrt(SILs/SICs)                               $ for equal L & C area, implement this many copies of the circuit under one L
+.param SIpk = .5*Ctt*SWVp^2*Hz*SIRp
+
+.param Porch=(CKT=0)?.1:.01                                 $ A tick as this proportion of 0 V gap at the start and end, so the spacing is twice this
+.param GenT=.15                                             $ Gentle rise time as a proportion of the period
+.param GenV=.15                                             $ Gentle rise voltage as a proportion of the voltage
+.param simlen=periods*period                                $ length of the plot in time
+
+.param VAR_REV=0                                            $ 0 -> normal forward clocks, 1 -> run forward then backward
+.param TREV='simlen/2'                                      $ when the turnaround begins
+.param TBLEND='2*period'                                    $ how long the turnaround takes
+.param PI_=3.14159265358979
+.param fclk='0.25/tick'                                     $ same frequency the SIN sources use
+.param tick=period/8
+.param Ramp=(1-2*Porch)*tick                                $ waveform is parameterized so there is a "porch" on either side of a ramp
+.param PPT=Porch*tick                                       $ one PPT at beginning and end of sequence, two of these PPTs between ramps
+.param Rx=GenT*Ramp                                         $ end time of initial gentle rise
+.param v2=GenV*vv                                           $ end height of initial gentle rise
+.param Ry=(1-GenT)*Ramp                                     $ start time of final gentle rise
+.param v3=(1-GenV)*vv                                       $ start height of final gentle rise
+.param Rp=Ramp                                              $ total length of ramp
+.param ticks=simlen/tick                                    $ number of ticks in the simulation
+.param ttn=18000ns                                          $ integration time for energy
+
+.param f0upx=PPT              f1upx=f0upx+Ramp+2*PPT f2upx=f1upx+Ramp+2*PPT f3upx=f2upx+Ramp+2*PPT
+.param f0dnx=f3upx+Ramp+2*PPT f1dnx=f0dnx+Ramp+2*PPT f2dnx=f1dnx+Ramp+2*PPT f3dnx=f2dnx+Ramp+2*PPT
+.param epocx=f3dnx+Ramp+PPT o='sine*tick/2' epoc='epocx+o'
+.param f0up='f0upx+o' f1up='f1upx+o' f2up='f2upx+o' f3up='f3upx+o' f0dn='f0dnx+o' f1dn='f1dnx+o' f2dn='f2dnx+o' f3dn='f3dnx+o'
+
+.if (sine=0)                                                $ mathematically generated 8-phase rectangular power-clocks
+Vphi0P 110 0 DC 'gg' PWL('o' 'gg' 'f0up' 'gg' 'f0up+Rx' 'v2' 'f0up+Ry' 'v3' 'f0up+Rp' 'vv' 'f0dn' 'vv' 'f0dn+Rx' 'v3' 'f0dn+Ry' 'v2' 'f0dn+Rp' 'gg' 'epoc' 'gg' r='o')
+Vphi1P 111 0 DC 'gg' PWL('o' 'gg' 'f1up' 'gg' 'f1up+Rx' 'v2' 'f1up+Ry' 'v3' 'f1up+Rp' 'vv' 'f1dn' 'vv' 'f1dn+Rx' 'v3' 'f1dn+Ry' 'v2' 'f1dn+Rp' 'gg' 'epoc' 'gg' r='o')
+Vphi2P 112 0 DC 'gg' PWL('o' 'gg' 'f2up' 'gg' 'f2up+Rx' 'v2' 'f2up+Ry' 'v3' 'f2up+Rp' 'vv' 'f2dn' 'vv' 'f2dn+Rx' 'v3' 'f2dn+Ry' 'v2' 'f2dn+Rp' 'gg' 'epoc' 'gg' r='o')
+Vphi3P 113 0 DC 'gg' PWL('o' 'gg' 'f3up' 'gg' 'f3up+Rx' 'v2' 'f3up+Ry' 'v3' 'f3up+Rp' 'vv' 'f3dn' 'vv' 'f3dn+Rx' 'v3' 'f3dn+Ry' 'v2' 'f3dn+Rp' 'gg' 'epoc' 'gg' r='o')
+Vphi4P 114 0 DC 'vv' PWL('o' 'vv' 'f0up' 'vv' 'f0up+Rx' 'v3' 'f0up+Ry' 'v2' 'f0up+Rp' 'gg' 'f0dn' 'gg' 'f0dn+Rx' 'v2' 'f0dn+Ry' 'v3' 'f0dn+Rp' 'vv' 'epoc' 'vv' r='o')
+Vphi5P 115 0 DC 'vv' PWL('o' 'vv' 'f1up' 'vv' 'f1up+Rx' 'v3' 'f1up+Ry' 'v2' 'f1up+Rp' 'gg' 'f1dn' 'gg' 'f1dn+Rx' 'v2' 'f1dn+Ry' 'v3' 'f1dn+Rp' 'vv' 'epoc' 'vv' r='o')
+Vphi6P 116 0 DC 'vv' PWL('o' 'vv' 'f2up' 'vv' 'f2up+Rx' 'v3' 'f2up+Ry' 'v2' 'f2up+Rp' 'gg' 'f2dn' 'gg' 'f2dn+Rx' 'v2' 'f2dn+Ry' 'v3' 'f2dn+Rp' 'vv' 'epoc' 'vv' r='o')
+Vphi7P 117 0 DC 'vv' PWL('o' 'vv' 'f3up' 'vv' 'f3up+Rx' 'v3' 'f3up+Ry' 'v2' 'f3up+Rp' 'gg' 'f3dn' 'gg' 'f3dn+Rx' 'v2' 'f3dn+Ry' 'v3' 'f3dn+Rp' 'vv' 'epoc' 'vv' r='o')
+.if (flag4lc=1)
+V0 S0 0 DC {gg} PWL({o} {gg} {o+tick} {vv} {o+2*tick} {vv} {o+3*tick} {gg} {o+4*tick} {gg}) r={o}
+V1 S1 0 DC {gg} PWL({o} {gg} {o+tick} {gg} {o+2*tick} {vv} {o+3*tick} {vv} {o+4*tick} {gg}) r={o}
+V2 S2 0 DC {vv} PWL({o} {vv} {o+tick} {gg} {o+2*tick} {gg} {o+3*tick} {vv} {o+4*tick} {vv}) r={o}
+V3 S3 0 DC {vv} PWL({o} {vv} {o+tick} {vv} {o+2*tick} {gg} {o+3*tick} {gg} {o+4*tick} {vv}) r={o}
+.else                                                       $ for energy signatures the S signals MAY NOT BE DEFINED in this case (so nothing below)
+.endif
+.endif $ sine=0
+
+.if (1)                                                     $ (FIG1 set to 1, FIG3 set to 1, TST=3 in 2L.cir set to 1)
+Vxphi0P x110 0 DC 'gg' PWL('0' 'gg' 'f0up' 'gg' 'f0up+Rx' 'v2' 'f0up+Ry' 'v3' 'f0up+Rp' 'vv' 'f0dn' 'vv' 'f0dn+Rx' 'v3' 'f0dn+Ry' 'v2' 'f0dn+Rp' 'gg' 'epoc' 'gg' r='0')
+Vxphi1P x111 0 DC 'gg' PWL('0' 'gg' 'f1up' 'gg' 'f1up+Rx' 'v2' 'f1up+Ry' 'v3' 'f1up+Rp' 'vv' 'f1dn' 'vv' 'f1dn+Rx' 'v3' 'f1dn+Ry' 'v2' 'f1dn+Rp' 'gg' 'epoc' 'gg' r='0')
+Vxphi2P x112 0 DC 'gg' PWL('0' 'gg' 'f2up' 'gg' 'f2up+Rx' 'v2' 'f2up+Ry' 'v3' 'f2up+Rp' 'vv' 'f2dn' 'vv' 'f2dn+Rx' 'v3' 'f2dn+Ry' 'v2' 'f2dn+Rp' 'gg' 'epoc' 'gg' r='0')
+Vxphi3P x113 0 DC 'gg' PWL('0' 'gg' 'f3up' 'gg' 'f3up+Rx' 'v2' 'f3up+Ry' 'v3' 'f3up+Rp' 'vv' 'f3dn' 'vv' 'f3dn+Rx' 'v3' 'f3dn+Ry' 'v2' 'f3dn+Rp' 'gg' 'epoc' 'gg' r='0')
+Vxphi4P x114 0 DC 'vv' PWL('0' 'vv' 'f0up' 'vv' 'f0up+Rx' 'v3' 'f0up+Ry' 'v2' 'f0up+Rp' 'gg' 'f0dn' 'gg' 'f0dn+Rx' 'v2' 'f0dn+Ry' 'v3' 'f0dn+Rp' 'vv' 'epoc' 'vv' r='0')
+Vxphi5P x115 0 DC 'vv' PWL('0' 'vv' 'f1up' 'vv' 'f1up+Rx' 'v3' 'f1up+Ry' 'v2' 'f1up+Rp' 'gg' 'f1dn' 'gg' 'f1dn+Rx' 'v2' 'f1dn+Ry' 'v3' 'f1dn+Rp' 'vv' 'epoc' 'vv' r='0')
+Vxphi6P x116 0 DC 'vv' PWL('0' 'vv' 'f2up' 'vv' 'f2up+Rx' 'v3' 'f2up+Ry' 'v2' 'f2up+Rp' 'gg' 'f2dn' 'gg' 'f2dn+Rx' 'v2' 'f2dn+Ry' 'v3' 'f2dn+Rp' 'vv' 'epoc' 'vv' r='0')
+Vxphi7P x117 0 DC 'vv' PWL('0' 'vv' 'f3up' 'vv' 'f3up+Rx' 'v3' 'f3up+Ry' 'v2' 'f3up+Rp' 'gg' 'f3dn' 'gg' 'f3dn+Rx' 'v2' 'f3dn+Ry' 'v3' 'f3dn+Rp' 'vv' 'epoc' 'vv' r='0')
+.if (flag4lc=1)
+.elseif (sine=0)
+Vx0 Sx0 0 DC {gg} PWL({0} {gg} {0+tick} {vv} {0+2*tick} {vv} {0+3*tick} {gg} {0+4*tick} {gg}) r={0}
+Vx1 Sx1 0 DC {gg} PWL({0} {gg} {0+tick} {gg} {0+2*tick} {vv} {0+3*tick} {vv} {0+4*tick} {gg}) r={0}
+Vx2 Sx2 0 DC {vv} PWL({0} {vv} {0+tick} {gg} {0+2*tick} {gg} {0+3*tick} {vv} {0+4*tick} {vv}) r={0}
+Vx3 Sx3 0 DC {vv} PWL({0} {vv} {0+tick} {vv} {0+2*tick} {gg} {0+3*tick} {gg} {0+4*tick} {vv}) r={0}
+.else
+.if (VAR_REV=0)
+Vx0 Sx0 0 DC 'gg' SIN('vv/2+gg/2' 'vv/2-gg/2' '.25/tick' 0 0 'sine*6*45')
+Vx1 Sx1 0 DC 'vo' SIN('vv/2+gg/2' 'vv/2-gg/2' '.25/tick' 0 0 'sine*4*45')
+Vx2 Sx2 0 DC 'vv' SIN('vv/2+gg/2' 'vv/2-gg/2' '.25/tick' 0 0 'sine*2*45')
+Vx3 Sx3 0 DC 'vo' SIN('vv/2+gg/2' 'vv/2-gg/2' '.25/tick' 0 0 'sine*0*45')
+.else                                                       $ VAR_REV=1: the same four clocks, on warped time
+Btau tau 0 V = (time < {TREV}) ? time :
++               ((time < {TREV}+{TBLEND}) ?
++                 ({TREV} + ({TBLEND}/{PI_})*sin({PI_}*(time-{TREV})/{TBLEND})) :
++                 ({TREV} - (time-{TREV}-{TBLEND})))
+Rtau tau 0 1e9                                              $ keep tau from being an unconnected node
+BX0 Sx0 0 V = {vv}/2+{gg}/2 + ({vv}/2-{gg}/2)*sin(2*{PI_}*{fclk}*V(tau) + 6*45*{PI_}/180)
+BX1 Sx1 0 V = {vv}/2+{gg}/2 + ({vv}/2-{gg}/2)*sin(2*{PI_}*{fclk}*V(tau) + 4*45*{PI_}/180)
+BX2 Sx2 0 V = {vv}/2+{gg}/2 + ({vv}/2-{gg}/2)*sin(2*{PI_}*{fclk}*V(tau) + 2*45*{PI_}/180)
+BX3 Sx3 0 V = {vv}/2+{gg}/2 + ({vv}/2-{gg}/2)*sin(2*{PI_}*{fclk}*V(tau) + 0*45*{PI_}/180)
+.endif
+.endif
+.endif
+
+Vphi6f 516 0 DC 'vv' PWL('o' 'vv' 'f2up' 'vv' 'f2up+Rx' 'v3' 'f2up+Ry' 'v2' 'f2up+Rp' 'gg' 'f2dn' 'gg' 'f2dn+Rx' 'v2' 'f2dn+Ry' 'v3' 'f2dn+Rp' 'vv' 'epoc' 'vv' r='o')
+.param e1=epocx e3='3*epocx' e4='4*epocx' e5='5*epocx'
+.if (MD=2)                                                  $ MD=2 requires a special case for compatibility
+VCMOS 119  0 DC 'vv' PWL('o' 'vv' 'f2up' 'vv' 'f2up+CT' 'gg' 'f2up+Ry' 'gg' 'f2up+Rp' 'gg' 'f2dn' 'gg' 'f2dn+CT' 'vv' 'f2dn+Ry' 'vv' 'f2dn+Rp' 'vv' 'epoc' 'vv' r='o')
+.else
+VRESC 118  0 DC 'gg' PWL('o' 'gg' 'f2up' 'vv' 'f2up+CT' 'vv' 'f2up+Ry' 'vv' 'f2up+Rp' 'vv' 'f2dn' 'vv' 'f2dn+CT' 'vv' 'f2dn+Ry' 'vv' 'f2dn+Rp' 'vv' 'epoc' 'vv' r='f2up')
+.if (MD!=6)                                                 $ simulated waveform 
+.param fxup=(NNCtl=0)?f1up:f0up
+VALBUS  119 0 DC 'gg' PWL('o' 'gg' 
++ 'e1+fxup' 'gg' 'e1+fxup+CT' 'vv' 'e1+f3dn' 'vv' 'e1+f3dn+CT' 'gg' 'e3+fxup' 'gg' 'e3+fxup+CT' 'vv' 'e3+f3dn' 'vv' 'e3+f3dn+CT' 'gg'
++ 'e4+fxup' 'gg' 'e4+fxup+CT' 'vv' 'e4+f3dn' 'vv' 'e4+f3dn+CT' 'gg' 'e5+fxup' 'gg' 'e5+fxup+CT' 'vv' 'e5+f3dn' 'vv' 'e5+f3dn+CT' 'gg' '(6*epocx)+o' 'gg' r='o')
+.else
+VALBUS  119 0 DC 'gg'
+.endif
+.endif
+.if (NNCtl=1)
+VTOGL  120 0 DC 'gg-1.2' PWL('o' 'gg-1.2'
++ '3*epocx+f2dn' 'gg-1.2' '3*epocx+f2dn+Rx' 'v2' '3*epocx+f2dn+Ry' 'v3' '3*epocx+f2dn+Rp' 'vv+1.2'
++ '7*epocx+f2dn' 'vv+1.2' '7*epocx+f2dn+Rx' 'v3' '7*epocx+f2dn+Ry' 'v2' '7*epocx+f2dn+Rp' 'gg-1.2' '(8*epocx)+o' 'gg-1.2' r='o')
+VPRM   121 0 DC 'vv/2' SIN('vv/2' 'vv/4' '1.5/Ramp' 0 0 0)
+.endif
+
+.if (sine=1)
+.param t0='0*tick' t1='1*tick' t2='2*tick' t3='3*tick' t4='4*tick' t5='5*tick' t6='6*tick' t7='7*tick' t8='8*tick'
+Vphj0P 210 0 DC 0 PWL('t0' 0        't2' 2        't4' 2        't6' 0        't8' 0) r=0
+Vphj1P 211 0 DC 0 PWL('t0' 0 't1' 0        't3' 2        't5' 2        't7' 0 't8' 0) r=0
+Vphj2P 212 0 DC 0 PWL('t0' 0        't2' 0        't4' 2        't6' 2        't8' 0) r=0
+Vphj3P 213 0 DC 1 PWL('t0' 1 't1' 0        't3' 0        't5' 2        't7' 2 't8' 1) r=0
+Ephi0P 110 0 vol='((sin(3.14159265*.5*(v(210,0)-1))+1)/2*('vv'-'gg'))-'gg''
+Ephi1P 111 0 vol='((sin(3.14159265*.5*(v(211,0)-1))+1)/2*('vv'-'gg'))-'gg''
+Ephi2P 112 0 vol='((sin(3.14159265*.5*(v(212,0)-1))+1)/2*('vv'-'gg'))-'gg''
+Ephi3P 113 0 vol='((sin(3.14159265*.5*(v(213,0)-1))+1)/2*('vv'-'gg'))-'gg''
+Ephi4P 114 0 vol='((sin(3.14159265*.5*(1-v(210,0)))+1)/2*('vv'-'gg'))-'gg''
+Ephi5P 115 0 vol='((sin(3.14159265*.5*(1-v(211,0)))+1)/2*('vv'-'gg'))-'gg''
+Ephi6P 116 0 vol='((sin(3.14159265*.5*(1-v(212,0)))+1)/2*('vv'-'gg'))-'gg''
+Ephi7P 117 0 vol='((sin(3.14159265*.5*(1-v(213,0)))+1)/2*('vv'-'gg'))-'gg''
+
+.if (flag4lc=1)
+.param vo='vv/2+gg/2'                                       $ zero point of the sine wave halfway betweeen gg and vv, which are the substrate biases
+.param va='vv/2-gg/2'                                       $ amplitude of the sine wave
+V0 S0 0 DC 'gg' SIN('vo' 'va' '.25/tick' 0 0 'sine*6*45')
+V1 S1 0 DC 'vo' SIN('vo' 'va' '.25/tick' 0 0 'sine*4*45')
+V2 S2 0 DC 'vv' SIN('vo' 'va' '.25/tick' 0 0 'sine*2*45')
+V3 S3 0 DC 'vo' SIN('vo' 'va' '.25/tick' 0 0 'sine*0*45')
+.if (0)
+VIN N4lc2 0 dc 0 EXP(1 0 0 '50u*1e4/Hz' '60NS*1e4/Hz' 10)
+
+VNG0 R4lc0 0 dc 0 trrandom (1 TS4lc TD4lc PARAM14lc '0')    $ create a 1v p-p uniform random voltage centered on 0 (PARAM1 is a +- range)
+ENG0 Q0 0 dc 0 vol='15*V(R4lc0)*V(N4lc2)+V(S0)'             $ initial multiplier is the p-p voltage of the noise induced signal
+
+VNG1 R4lc1 0 dc 0 trrandom (1 TS4lc TD4lc PARAM14lc '0')    $ create a 1v p-p uniform random voltage centered on 0 (PARAM1 is a +- range)
+ENG1 Q1 0 dc 0 vol='15*V(R4lc1)*V(N4lc2)+V(S1)'             $ initial multiplier is the p-p voltage of the noise induced signal
+
+VNG2 R4lc2 0 dc 0 trrandom (1 TS4lc TD4lc PARAM14lc '0')    $ create a 1v p-p uniform random voltage centered on 0 (PARAM1 is a +- range)
+ENG2 Q2 0 dc 0 vol='15*V(R4lc2)*V(N4lc2)+V(S2)'             $ initial multiplier is the p-p voltage of the noise induced signal
+
+VNG3 R4lc3 0 dc 0 trrandom (1 TS4lc TD4lc PARAM14lc '0')    $ create a 1v p-p uniform random voltage centered on 0 (PARAM1 is a +- range)
+ENG3 Q3 0 dc 0 vol='15*V(R4lc3)*V(N4lc2)+V(S3)'             $ initial multiplier is the p-p voltage of the noise induced signal
+.else
+rfoobar0 Q0 S0 0
+rfoobar1 Q1 S1 0
+rfoobar2 Q2 S2 0
+rfoobar3 Q3 S3 0
+.endif
+R4lc10 Q0 P0 '1e7/Hz*d4lc'                                  $ 4lc top-off resistors, R scales with Hz
+R4lc11 Q1 P1 '1e7/Hz*d4lc'
+R4lc12 Q2 P2 '1e7/Hz*d4lc'
+R4lc13 Q3 P3 '1e7/Hz*d4lc'
+
+VX GD 0 DC 'vv/2+gg/2'                                      $ Lumped transmission line power supply 4LC; GD is for the grounded common conductor 
+.param Rneg='-.125*1e7/Hz'                                  $ By any chance does the model have a .125 ohm resistor in series with the inductor?
+.if (1)
+a4lc1 P0 GD cap0
+.model cap1 capacitoric (c='C4lc' ic=0)
+a4lc2 P0x P3 ind0
+.model ind1 inductoric (l='L4lc' ic='Ic4lc/sqrt(2)')
+r4lc1 P0 P0x 'Rneg'
+.else
+C4lc0 P0x GD C4lc                                           $ P0 is a sine wave, so it starts as zero
+V4lc0 P0 P0x DC '0'
+L4lc0 P0 P3 L4lc                                            $ P0 is a sine wave, so the current into it is positive
+I4lc0 P0 P3 DC 'Ic4lc/sqrt(2)'
+.endif
+
+.if (1)
+a4lc3 P1 GD cap1
+.model cap2 capacitoric (c='C4lc' ic='Iv4lc')
+a4lc4 P1x P0 ind1
+.model ind2 inductoric (l='L4lc' ic='-Ic4lc/sqrt(2)')
+r4lc2 P1 P1x 'Rneg'
+.else
+C4lc1 P1x GD C4lc
+V4lc1 P1 P1x DC 'Iv4lc'
+L4lc1 P1 P0 L4lc
+I4lc1 P1 P0 DC '-Ic4lc/sqrt(2)'
+.endif
+
+.if (1)
+a4lc5 P2 GD cap2
+.model cap3 capacitoric (c='C4lc' ic='0')
+a4lc6 P2x P1 ind2
+.model ind3 inductoric (l='L4lc' ic='-Ic4lc/sqrt(2)')
+r4lc3 P2 P2x 'Rneg'
+.else
+C4lc2 P2x GD C4lc
+V4lc2 P2 P2x DC '0'
+L4lc2 P2 P1 L4lc
+I4lc2 P2 P1 DC '-Ic4lc/sqrt(2)'
+.endif
+
+.if (1)
+a4lc7 P3 GD cap3
+.model cap0 capacitoric (c='C4lc' ic='-Iv4lc')
+a4lc8 P3x P2 ind3
+.model ind0 inductoric (l='L4lc' ic='Ic4lc/sqrt(2)')
+r4lc4 P3 P3x 'Rneg'
+.else
+C4lc3 P3x GD C4lc
+V4lc3 P3 P3x DC '-Iv4lc'
+L4lc3 P3 P2 L4lc
+I4lc3 P3 P2 DC 'Ic4lc/sqrt(2)'
+.endif
+.endif $ flag4lc=1
+
+.endif $ sine=1
+
+*** POWER AND ENERGY CALCULATION
+
+.if (MD=2 || MD=6)                                          $ These simulations require the +I(vphi6f)*v(116) for energy signatures and use either V or E sources
+
+.if (sine=1)
+B4 0 16 V=0
++ +I(Ephi0P)*v(110)+I(Ephi1P)*v(111)+I(Ephi2P)*v(112)+I(Ephi3P)*v(113)+I(Ephi4P)*v(114)+I(Ephi5P)*v(115)+I(Ephi6P)*v(116)+I(Ephi7P)*v(117)+I(VGP)*v(70)+I(VVP)*v(71)
++ +I(vphi6f)*v(116)
+.else
+B4 0 16 V=0
++ +I(vphi0P)*v(110)+I(vphi1P)*v(111)+I(vphi2P)*v(112)+I(vphi3P)*v(113)+I(vphi4P)*v(114)+I(vphi5P)*v(115)+I(vphi6P)*v(116)+I(vphi7P)*v(117)+I(VGP)*v(70)+I(VVP)*v(71)
++ +I(vphi6f)*v(116)
+.endif $ sine=1
+
+.elseif (flag4lc=1)
+
+B4 0 16 V=0
++ +I(V0)*v(S0)+I(V1)*v(S1)+I(V2)*v(S2)+I(V3)*v(S3)+I(VGP)*v(70)+I(VVP)*v(71)
+
+.else $ flag4lc=1                                           $ Otherwise compute standard energy, differentiating ony between V and E sources
+
+.if (sine=1)
+B4 0 16 V=0
++ +I(Ephi0P)*v(110)+I(Ephi1P)*v(111)+I(Ephi2P)*v(112)+I(Ephi3P)*v(113)+I(Ephi4P)*v(114)+I(Ephi5P)*v(115)+I(Ephi6P)*v(116)+I(Ephi7P)*v(117)+I(VGP)*v(70)+I(VVP)*v(71)
++ +I(Vx0)*v(Sx0)+I(Vx1)*v(Sx1)+I(Vx2)*v(Sx2)+I(Vx3)*v(Sx3)
+.else
+B4 0 16 V=0
++ +I(vphi0P)*v(110)+I(vphi1P)*v(111)+I(vphi2P)*v(112)+I(vphi3P)*v(113)+I(vphi4P)*v(114)+I(vphi5P)*v(115)+I(vphi6P)*v(116)+I(vphi7P)*v(117)+I(VGP)*v(70)+I(VVP)*v(71)
++ +I(Vx0)*v(Sx0)+I(Vx1)*v(Sx1)+I(Vx2)*v(Sx2)+I(Vx3)*v(Sx3)
+.endif $ sine=1
+
+.endif $ flag4lc=1
+
+A1 16 17 power_tally
+.if (MD=2)
+B5 0 20 V=0 +I(VVQ)*'vv'
+.else
+B5 0 20 V=0 +I(VVQ)*'vv' + I(VALBUS)*v(119) 
+.endif
+A2 20 21 power_tally
+.model power_tally int(in_offset=0.0 gain=1.0 out_lower_limit=-1e12 out_upper_limit=1e12 limit_range=1e-9 out_ic=0.0)
+
+.if (NNCtl=1)
+xM0 121 BsT 122 nsub nFET n=1 m=1
+r91000 122 70 2e7
+r91001 122 71 2e7
+.endif
+
+.option noinit acct
+
+*** NGSPICE CONTROL AREA
+.TRAN 'tstep' 'ticks*tick'
+.csparam pMD = 'M'
+.csparam pVdd = 'Vp'
+.csparam pHz = 'Hz'
+.csparam pwX = 'wX'
+.csparam pwS = 'mn'
+.csparam pCx = 'Cw'
+
+.csparam pxl = 'xl'                                         $ low x sweep value
+.csparam pxn = 'xn'                                         $ number of simulations in x
+.csparam pxh = 'xh'                                         $ high x sweep value
+.csparam pyl = 'yl'                                         $ low y sweep value
+.csparam pyn = 'yn'                                         $ number of simulations in y
+.csparam pyh = 'yh'                                         $ high y sweep value.csparam slen = 'simlen*1e6'
+
+.csparam pPer = 'period'
+.csparam prds = 'periods'
+.csparam pPds = 'periods-1'
+.csparam pW = 'simlen'
+.csparam epch = 'epocx*1e6'
+.csparam ticu = 'tick*1e6'
+.csparam ntks = 'ticks'
+.csparam tste = 'tstep*1e9'
+.csparam fstp = 'T'
+.csparam rmpu = Ramp*1e6
+.csparam pWd = 'Wd'
+.csparam pCb = 'Cb*1e12'
+.csparam psine = 'sine'
+.csparam pflag4lc = 'flag4lc'
+
+.csparam pRp = 'SIRp'
+.csparam pLs = 'SILs'
+.csparam pPk = 'SIpk'
+
+.csparam pT = 'L4lc'
+.csparam pW2 = 'TWw'                                        $ Width of wire
+.csparam pMx = 'TWX'                                        $ Maximum current
+
+.csparam pNote = 'NNCtl'
+
+.control
+
+unset ngdebug
+let n_25p=99
+let n_85w=0
+let n_87w=1
+let n_R99=99
+let n_RBO=99
+
+let n_R9X=99
+let n_84p=99
+let n_4130=99
+let n_RR4=99
+let n_howmany=2
+
+set myname="unsetname"                                      $ this is a default in case the user forgets to set the name
+if $oscompiled = 6                                          $ this is a default in case the user forgets to set the name
+  setcs sep   = "/"                                         $ Linux
+  setcs dir = "gp"
+else                                                        $ Windows is $oscompiled = 8
+  setcs sep   = "\\"                                        $ Windows
+  setcs dir = "..\\gp"
+end
+
+.inc th.cir                                                 $ settings unique to this physical computer
+
+set ext=".csv"
+
+let n_howmany=1                                             $ disable ad hoc parallel processors
+let pid=0
+let simshort=0
+
+let ppVdd = pVdd
+let ppMD = pMD%10
+let ppNote = pNote
+
+let loop = $&pid
+let limit = $&pxn * abs($&pyn)
+while loop < limit
+let loop1 = loop+1
+
+let xidx = (loop+$&pxn) % $&pxn                             $ break down the loop index into two components
+let yidx = (loop-xidx) / $&pxn;
+
+let pxvar = $&pxn le 1 ? $&pxl : (($&pxl * ($&pxn - 1 - $&xidx)) + ($&pxh * $&xidx))/($&pxn - 1)
+let pxsnap = floor($&pxvar + 0.5)                           $ see INTEGER SWEEPS note below
+let pxvar = abs($&pxvar - $&pxsnap) lt (1e-9*abs($&pxvar) + 1e-12) ? $&pxsnap : $&pxvar
+alterparam xvar = $&pxvar
+
+let pyvar = abs($&pyn) le 1 ? $&pyl : $&pyn gt 1 ? $&pyl * (($&pyh / $&pyl) ^ ($&yidx / ($&pyn - 1))) : (($&pyl * (abs($&pyn) - 1 - $&yidx))
++ + ($&pyh * $&yidx))/(abs($&pyn) - 1)
+let pysnap = floor($&pyvar + 0.5)                           $ see INTEGER SWEEPS note below
+let pyvar = abs($&pyvar - $&pysnap) lt (1e-9*abs($&pyvar) + 1e-12) ? $&pysnap : $&pyvar
+alterparam yvar = $&pyvar
+
+echo vvvvvvvvvvvvvvvvvvv Iter $&loop $&limit xvar[$&xidx]=$&pxvar yvar[$&yidx]=$&pyvar                   $ do not add additional parameters because they may change on reloading
+reset
+destroy all
+let simend=0
+run
+
+let simend=vecmax(time)
+let simstop=$&ntks*$&ticu*1e-6
+let simok=simend ge 0.999*simstop
+if simok eq 0
+  let simshort=simshort+1
+  echo "SIM ABORTED run $&loop yvar $&pyvar: stopped at $&simend of $&simstop s; every result for this run is invalid"
+end
+
+setcs fn2="$myname+CMOS$ext"
+setcs fn4="$myname+Adia$ext"
+setcs fourlal="4LAL"                                       $ the next few lines perform character concatenation
+setcs dir4lal="$dir$sep$fourlal"
+
+meas tran E_CMOSini INTEG v(20) from=0 to=$&pPer            $ Reintegrate instantaneous power for initialization, with result in a variable
+meas tran E_CMOSrun INTEG v(20) from=$&pPer to=$&pW         $ Reintegrate instantaneous power minus initialization, with result in a variable
+let EQcJ = max(E_CMOSrun/pPds, 1.02e-17)                    $ the integral is for periods-1 cycles (avoid negatives and very small to protect log-scale plotting)
+let EQcfJ = '$&EQcJ*1e15'
+echo "* CMOS$&pMD $&loop,Ei,$&E_CMOSini,Ecy,$&EQcJ,$myname,$num_threads,MD,$&pMD,sin,$&psine,Vp,$&pVdd,f,$&pHz,">>"$dir$sep$fn2"
+echo "* CMOS$&pMD $&loop,Ei,$&E_CMOSini,Ecy,$&EQcJ,$myname,$num_threads,MD,$&pMD,sin,$&psine,Vp,$&pVdd,f,$&pHz,">>$fn2
+
+meas tran E_Adiaini INTEG v(16) from=0 to=$&pPer            $ Reintegrate instantaneous power for initialization, with result in a variable
+meas tran E_AdiaRun INTEG v(16) from=$&pPer to=$&pW         $ Reintegrate instantaneous power minus initialization, with result in a variable
+let EncJ = max(E_AdiaRun/pPds, 1.03e-17)                    $ the integral is for periods-1 cycles (avoid negatives and very small to protect log-scale plotting)
+let EncfJ = '$&EncJ*1e15'
+echo "* Adia$&pMD $&loop,Ei,$&E_Adiaini,Ecy,$&EncJ,$myname,$num_threads,MD,$&pMD,sin,$&psine,Vp,$&pVdd,f,$&pHz,">>"$dir$sep$fn4"
+echo "* Adia$&pMD $&loop,Ei,$&E_Adiaini,Ecy,$&EncJ,$myname,$num_threads,MD,$&pMD,sin,$&psine,Vp,$&pVdd,f,$&pHz,">>$fn4
+
+echo ^^^^^^^^^^^^^^^^^^^ Iter $&loop $&limit xvar[$&xidx]=$&pxvar yvar[$&yidx]=$&pyvar freq=$&pHz Vp=$&pVdd MD=$&pMD C1ux=$&E_CMOSini C=$&E_CMOSrun C1ux=$&E_Adiaini C=$&E_Adiarun
+
+set color0=white                                            $ white background
+set color1=black                                            $ black grid and text (only needed with X11, automatic with MS Win)
+set xbrushwidth=1                                           $ wider grid and plot lines
+
+set xgridwidth=1
+set hcopypscolor=1
+set hcopyscale=4
+set hcopypstxcolor=2
+set hcopyfontsize=3
+set gnuplot_terminal=png
+
+.endc

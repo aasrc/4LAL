@@ -1,0 +1,1027 @@
+# Benchmark "top" written by ABC on Thu Nov 26 00:25:33 2026
+.model top
+.inputs pv47_3_ pv84_15_ pv84_26_ pv116_20_ pv133_10_ pv15_9_ pv15_14_ \
+ pv47_4_ pv84_16_ pv84_25_ pv116_9_ pv116_21_ pv119_0_ pv15_13_ pv47_5_ \
+ pv84_13_ pv84_24_ pv15_12_ pv47_6_ pv84_14_ pv84_23_ pv15_6_ pv47_7_ \
+ pv47_18_ pv47_29_ pv84_6_ pv84_19_ pv116_6_ pv116_11_ pv118_0_ pv15_5_ \
+ pv47_8_ pv47_17_ pv84_7_ pv84_29_ pv116_5_ pv116_10_ pv15_8_ pv47_9_ \
+ pv47_27_ pv84_8_ pv84_17_ pv84_28_ pv116_8_ pv15_7_ pv47_19_ pv47_28_ \
+ pv84_9_ pv84_18_ pv84_27_ pv116_7_ pv118_1_ pv47_14_ pv47_25_ pv116_15_ \
+ pv116_28_ pv47_13_ pv47_26_ pv84_30_ pv116_14_ pv116_29_ pv122_0_ pv47_16_ \
+ pv47_23_ pv84_31_ pv116_13_ pv116_26_ pv47_15_ pv47_24_ pv116_12_ \
+ pv116_27_ pv15_11_ pv47_10_ pv47_21_ pv84_11_ pv84_22_ pv116_19_ pv116_24_ \
+ pv15_10_ pv47_22_ pv47_31_ pv84_12_ pv84_21_ pv116_18_ pv116_25_ pv47_12_ \
+ pv47_30_ pv84_20_ pv116_17_ pv116_22_ pv116_31_ pv47_11_ pv47_20_ pv84_10_ \
+ pv116_16_ pv116_23_ pv116_30_ pv133_5_ pv52_0_ pv133_4_ pv133_3_ pv133_2_ \
+ pv133_1_ pv133_0_ pv15_2_ pv84_2_ pv116_2_ pv121_17_ pv15_1_ pv84_3_ \
+ pv116_1_ pv15_4_ pv84_4_ pv116_4_ pv15_3_ pv84_5_ pv116_3_ pv121_16_ \
+ pv133_9_ pv47_0_ pv133_8_ pv15_0_ pv47_1_ pv48_0_ pv51_0_ pv84_0_ pv116_0_ \
+ pv133_7_ pv47_2_ pv49_0_ pv50_0_ pv84_1_ pv133_6_
+.outputs pv150_0_ pv197_21_ pv197_20_ pv197_10_ pv197_11_ pv212_9_ pv212_8_ \
+ pv142_0_ pv197_7_ pv197_6_ pv165_8_ pv197_9_ pv165_9_ pv197_8_ pv149_0_ \
+ pv197_3_ pv149_1_ pv197_2_ pv149_2_ pv197_5_ pv197_4_ pv145_0_ pv165_2_ \
+ pv212_14_ pv145_1_ pv165_3_ pv165_10_ pv134_0_ pv165_0_ pv197_1_ pv212_12_ \
+ pv146_0_ pv165_1_ pv197_0_ pv212_13_ pv165_6_ pv165_13_ pv165_7_ pv165_14_ \
+ pv165_4_ pv165_11_ pv165_5_ pv165_12_ pv142_1_ pv197_16_ pv197_29_ \
+ pv212_5_ pv142_2_ pv197_17_ pv197_28_ pv212_4_ pv142_3_ pv143_0_ pv197_18_ \
+ pv197_27_ pv212_7_ pv136_1_ pv142_4_ pv197_19_ pv197_26_ pv212_6_ pv214_0_ \
+ pv136_0_ pv142_5_ pv197_12_ pv197_25_ pv197_30_ pv212_1_ pv212_10_ \
+ pv197_13_ pv197_24_ pv197_31_ pv212_0_ pv212_11_ pv197_14_ pv197_23_ \
+ pv212_3_ pv213_0_ pv197_15_ pv197_22_ pv212_2_
+.names new_n230 new_n217 new_n240 pv150_0_
+--0 1
+00- 1
+.names new_n227 new_n226 pv47_5_ new_n218 new_n224 new_n217
+----0 0
+--11- 0
+01--- 0
+.names new_n219 new_n221 new_n218
+01 1
+.names pv133_3_ new_n220 pv133_10_ pv133_1_ pv133_2_ new_n219
+-0001 0
+0-011 0
+.names pv133_5_ pv133_6_ pv133_0_ pv133_8_ new_n220
+---1 0
+001- 0
+.names pv133_7_ pv133_5_ pv133_0_ new_n223 new_n222 new_n221
+--101 1
+01-01 1
+.names pv133_3_ pv133_2_ pv133_1_ pv133_10_ new_n222
+---1 0
+111- 0
+.names pv133_2_ pv133_5_ pv133_6_ pv133_8_ pv133_1_ new_n223
+---11 1
+000-1 1
+.names new_n222 pv47_16_ new_n225 pv47_8_ new_n224
+--11 0
+01-- 0
+.names pv133_7_ pv133_5_ new_n223 pv133_0_ new_n222 new_n225
+--1-1 1
+-0-01 1
+1--01 1
+.names new_n219 new_n221 new_n226
+11 1
+.names pv47_1_ new_n228 new_n227
+01 1
+.names pv133_5_ pv133_6_ pv133_7_ new_n229 new_n228
+--11 1
+00-1 1
+.names pv133_10_ pv133_2_ pv133_1_ new_n229
+000 1
+.names new_n239 new_n231 new_n238 new_n237 new_n235 new_n230
+-0011 1
+0-011 1
+.names pv133_2_ pv133_1_ new_n233 new_n232 new_n231
+---0 0
+001- 0
+.names pv133_3_ new_n233 new_n234 pv133_10_ new_n232
+-001 1
+0-01 1
+.names pv133_4_ pv133_9_ new_n233
+00 1
+.names pv133_9_ pv133_7_ new_n234
+01 1
+.names pv133_1_ new_n236 new_n234 new_n235
+-00 1
+1-0 1
+.names pv133_4_ pv133_9_ pv133_6_ new_n236
+000 1
+.names pv133_6_ pv133_1_ pv133_2_ new_n233 new_n237
+-001 0
+0-01 0
+.names new_n233 pv133_3_ new_n238
+11 1
+.names pv133_2_ pv133_1_ new_n236 new_n239
+--0 1
+11- 1
+.names new_n242 new_n245 new_n246 new_n237 new_n241 new_n240
+--111 0
+11-11 0
+.names pv133_1_ new_n236 new_n238 new_n241
+-00 1
+1-0 1
+.names new_n243 pv84_16_ new_n242
+11 1
+.names pv133_10_ pv133_3_ new_n244 new_n243
+001 1
+.names pv133_2_ pv133_1_ new_n244
+11 1
+.names pv133_7_ new_n233 new_n245
+01 1
+.names pv133_10_ pv133_9_ pv116_16_ pv133_7_ new_n246
+011- 1
+.names new_n250 new_n258 pv116_21_ new_n248 pv197_21_
+---1 1
+111- 1
+.names new_n256 pv84_6_ new_n257 new_n255 new_n249 new_n248
+---00 1
+--0-0 1
+11--0 1
+.names pv133_1_ new_n234 pv133_10_ new_n250 new_n249
+-001 1
+1-01 1
+.names new_n236 new_n251 new_n252 new_n253 new_n254 new_n250
+-0000 1
+0-000 1
+.names pv133_3_ pv133_2_ pv133_1_ new_n251
+111 1
+.names pv133_5_ pv133_4_ pv133_1_ pv133_9_ pv133_6_ new_n252
+00000 1
+.names pv118_0_ pv133_1_ pv133_9_ pv133_0_ pv133_5_ new_n253
+00011 1
+.names pv133_1_ pv133_0_ pv133_9_ pv133_5_ new_n254
+0001 1
+.names pv84_10_ new_n228 new_n219 new_n221 new_n255
+-011 0
+1-01 0
+.names new_n219 new_n221 new_n228 new_n256
+111 1
+.names new_n222 pv84_21_ new_n225 pv84_13_ new_n257
+--11 0
+01-- 0
+.names pv133_10_ pv133_9_ new_n258
+01 1
+.names new_n250 new_n258 pv116_20_ new_n249 new_n260 pv197_20_
+---00 1
+111-- 1
+.names pv84_12_ new_n225 pv84_5_ new_n256 new_n261 new_n260
+----0 0
+--11- 0
+11--- 0
+.names pv84_9_ new_n228 new_n221 new_n219 new_n262 new_n261
+--0-0 1
+-1-10 1
+0--00 1
+.names new_n222 pv84_20_ new_n262
+01 1
+.names new_n250 new_n258 pv116_10_ new_n249 new_n264 pv197_10_
+---00 1
+111-- 1
+.names pv47_27_ new_n228 new_n226 new_n266 new_n265 new_n264
+--001 1
+01-01 1
+.names new_n219 pv47_31_ new_n221 pv84_2_ new_n225 new_n265
+---11 0
+011-- 0
+.names new_n222 pv84_10_ new_n266
+01 1
+.names new_n250 new_n258 pv116_11_ new_n249 new_n268 pv197_11_
+---00 1
+111-- 1
+.names pv47_28_ new_n228 new_n226 new_n270 new_n269 new_n268
+--001 1
+01-01 1
+.names new_n219 new_n221 pv84_0_ pv84_3_ new_n225 new_n269
+---11 0
+011-- 0
+.names new_n222 pv84_11_ new_n270
+01 1
+.names new_n273 pv84_26_ new_n276 new_n272 pv212_9_
+--01 0
+00-- 0
+.names pv118_1_ new_n274 pv133_5_ new_n273 new_n272
+---0 0
+011- 0
+.names pv133_1_ new_n234 pv133_2_ new_n252 pv133_10_ new_n273
+--1-0 1
+-0-00 1
+1--00 1
+.names pv118_0_ pv133_2_ new_n275 new_n274
+001 1
+.names pv133_10_ pv133_1_ pv133_9_ pv133_7_ new_n275
+0000 1
+.names new_n258 pv116_9_ new_n276
+11 1
+.names pv84_25_ new_n273 pv116_8_ new_n258 new_n272 pv212_8_
+---01 0
+--0-1 0
+00--- 0
+.names new_n256 pv15_2_ new_n279 new_n281 new_n282 pv142_0_
+---1- 1
+--0-0 1
+11--0 1
+.names new_n222 pv47_3_ pv84_3_ new_n218 new_n280 new_n279
+----1 0
+--11- 0
+01--- 0
+.names new_n228 new_n221 new_n219 new_n280
+011 1
+.names new_n258 pv116_3_ new_n281
+11 1
+.names new_n236 new_n234 pv133_10_ new_n282
+000 1
+.names new_n250 new_n286 new_n280 new_n284 new_n249 pv197_7_
+---00 1
+--1-0 1
+11--- 1
+.names new_n225 pv47_31_ pv47_24_ new_n256 new_n285 new_n284
+----0 0
+--11- 0
+11--- 0
+.names new_n219 new_n221 pv47_28_ pv84_7_ new_n222 new_n285
+---10 0
+011-- 0
+.names new_n258 pv116_7_ new_n286
+11 1
+.names new_n250 new_n290 new_n280 new_n288 new_n249 pv197_6_
+---00 1
+--1-0 1
+11--- 1
+.names new_n225 pv47_30_ pv47_23_ new_n256 new_n289 new_n288
+----0 0
+--11- 0
+11--- 0
+.names new_n219 new_n221 pv47_27_ pv84_6_ new_n222 new_n289
+---10 0
+011-- 0
+.names new_n258 pv116_6_ new_n290
+11 1
+.names new_n293 new_n298 new_n292 new_n294 new_n297 pv165_8_
+----1 1
+--00- 1
+11--- 1
+.names new_n234 new_n239 new_n232 new_n293 new_n292
+-001 1
+0-01 1
+.names pv133_2_ pv133_1_ new_n236 new_n238 new_n293
+--00 1
+11-0 1
+.names pv47_17_ new_n225 new_n280 new_n296 new_n295 new_n294
+-0001 1
+0-001 1
+.names new_n228 pv47_10_ pv47_14_ new_n219 new_n221 new_n295
+--101 0
+11-11 0
+.names new_n222 pv47_25_ new_n296
+01 1
+.names new_n243 new_n239 new_n245 pv84_25_ new_n297
+1111 1
+.names new_n258 pv116_25_ new_n298
+11 1
+.names new_n250 new_n276 new_n300 new_n249 pv197_9_
+--00 1
+11-- 1
+.names pv47_26_ new_n228 new_n226 new_n302 new_n301 new_n300
+--001 1
+01-01 1
+.names new_n219 pv47_30_ new_n221 pv84_1_ new_n225 new_n301
+---11 0
+011-- 0
+.names new_n222 pv84_9_ new_n302
+01 1
+.names new_n293 new_n308 new_n292 new_n304 new_n307 pv165_9_
+----1 1
+--00- 1
+11--- 1
+.names pv47_18_ new_n225 new_n280 new_n306 new_n305 new_n304
+-0001 1
+0-001 1
+.names new_n228 pv47_11_ pv47_15_ new_n219 new_n221 new_n305
+--101 0
+11-11 0
+.names new_n222 pv47_26_ new_n306
+01 1
+.names new_n243 new_n239 new_n245 pv84_26_ new_n307
+1111 1
+.names new_n258 pv116_26_ new_n308
+11 1
+.names new_n280 new_n310 new_n249 new_n312 pv197_8_
+--10 0
+01-0 0
+.names new_n225 pv84_0_ pv47_25_ new_n256 new_n311 new_n310
+----0 0
+--11- 0
+11--- 0
+.names new_n219 pv47_29_ new_n221 pv84_8_ new_n222 new_n311
+---10 0
+011-- 0
+.names new_n250 new_n258 pv116_8_ new_n312
+111 1
+.names new_n318 new_n319 new_n315 new_n292 new_n314 pv149_0_
+----1 1
+--00- 1
+11--- 1
+.names new_n293 new_n258 pv116_13_ new_n314
+111 1
+.names pv15_12_ new_n228 new_n226 new_n317 new_n316 new_n315
+--001 1
+01-01 1
+.names new_n219 new_n221 pv47_2_ pv47_5_ new_n225 new_n316
+---11 0
+011-- 0
+.names new_n222 pv47_13_ new_n317
+01 1
+.names pv133_10_ new_n245 new_n293 new_n318
+011 1
+.names new_n243 pv84_13_ new_n319
+11 1
+.names new_n250 new_n281 new_n280 new_n321 new_n249 pv197_3_
+---00 1
+--1-0 1
+11--- 1
+.names pv47_27_ new_n225 pv47_20_ new_n256 new_n322 new_n321
+----0 0
+--11- 0
+11--- 0
+.names new_n219 pv47_24_ new_n221 pv84_3_ new_n222 new_n322
+---10 0
+011-- 0
+.names new_n293 new_n328 new_n292 new_n324 new_n327 pv149_1_
+----1 1
+--00- 1
+11--- 1
+.names pv15_13_ new_n228 new_n226 new_n326 new_n325 new_n324
+--001 1
+01-01 1
+.names new_n219 pv47_3_ new_n221 pv47_6_ new_n225 new_n325
+---11 0
+011-- 0
+.names new_n222 pv47_14_ new_n326
+01 1
+.names pv133_10_ new_n243 new_n245 new_n293 pv84_14_ new_n327
+01111 1
+.names new_n258 pv116_14_ new_n328
+11 1
+.names new_n280 new_n330 new_n249 new_n332 pv197_2_
+--10 0
+01-0 0
+.names new_n225 pv47_26_ pv47_19_ new_n256 new_n331 new_n330
+----0 0
+--11- 0
+11--- 0
+.names new_n219 pv47_23_ new_n221 pv84_2_ new_n222 new_n331
+---10 0
+011-- 0
+.names new_n250 new_n258 pv116_2_ new_n332
+111 1
+.names new_n318 new_n338 new_n292 new_n334 new_n337 pv149_2_
+----1 1
+--00- 1
+11--- 1
+.names pv15_14_ new_n228 new_n226 new_n336 new_n335 new_n334
+--001 1
+01-01 1
+.names new_n219 pv47_4_ new_n221 pv47_7_ new_n225 new_n335
+---11 0
+011-- 0
+.names new_n222 pv47_15_ new_n336
+01 1
+.names new_n293 new_n258 pv116_15_ new_n337
+111 1
+.names new_n243 pv84_15_ new_n338
+11 1
+.names new_n280 new_n340 new_n341 new_n249 new_n342 pv197_5_
+---10 0
+011-0 0
+.names pv47_29_ new_n225 new_n218 pv47_26_ new_n340
+--11 0
+11-- 0
+.names new_n222 pv84_5_ new_n226 pv47_22_ new_n341
+--11 0
+01-- 0
+.names new_n250 new_n258 pv116_5_ new_n342
+111 1
+.names new_n250 new_n346 new_n280 new_n344 new_n249 pv197_4_
+---00 1
+--1-0 1
+11--- 1
+.names pv47_28_ new_n225 pv47_21_ new_n256 new_n345 new_n344
+----0 0
+--11- 0
+11--- 0
+.names new_n219 pv47_25_ new_n221 pv84_4_ new_n222 new_n345
+---10 0
+011-- 0
+.names new_n258 pv116_4_ new_n346
+11 1
+.names new_n258 pv116_10_ new_n348 pv145_0_
+--1 1
+11- 1
+.names new_n256 pv15_9_ new_n349 new_n255 new_n282 new_n348
+---00 1
+--0-0 1
+11--0 1
+.names new_n222 pv47_10_ new_n225 pv47_2_ new_n349
+--11 0
+01-- 0
+.names new_n293 new_n355 new_n292 new_n351 new_n354 pv165_2_
+----1 1
+--00- 1
+11--- 1
+.names pv47_4_ new_n228 new_n226 new_n353 new_n352 new_n351
+--001 1
+01-01 1
+.names new_n219 pv47_8_ new_n221 pv47_11_ new_n225 new_n352
+---11 0
+011-- 0
+.names new_n222 pv47_19_ new_n353
+01 1
+.names pv133_10_ new_n243 new_n245 new_n293 pv84_19_ new_n354
+01111 1
+.names new_n258 pv116_19_ new_n355
+11 1
+.names new_n273 pv84_31_ new_n328 new_n272 pv212_14_
+--01 0
+00-- 0
+.names new_n258 pv116_11_ new_n358 new_n282 pv145_1_
+--00 1
+11-- 1
+.names pv47_3_ new_n225 pv15_10_ new_n256 new_n359 new_n358
+----0 0
+--11- 0
+11--- 0
+.names pv84_11_ new_n228 new_n221 new_n219 new_n360 new_n359
+--0-0 1
+-1-10 1
+0--00 1
+.names new_n222 pv47_11_ new_n360
+01 1
+.names new_n363 new_n364 new_n292 new_n362 new_n365 pv165_3_
+--100 0
+11-00 0
+.names new_n293 new_n258 pv116_20_ new_n362
+111 1
+.names new_n222 pv47_20_ new_n218 pv47_9_ new_n363
+--11 0
+01-- 0
+.names new_n225 pv47_12_ pv47_5_ new_n228 new_n226 new_n364
+---01 0
+--1-1 0
+11--- 0
+.names pv133_10_ new_n243 new_n245 new_n293 pv84_20_ new_n365
+01111 1
+.names new_n368 new_n369 new_n292 new_n367 new_n370 pv165_10_
+--100 0
+11-00 0
+.names new_n293 new_n258 pv116_27_ new_n367
+111 1
+.names new_n222 pv47_27_ new_n218 pv47_16_ new_n368
+--11 0
+01-- 0
+.names pv47_19_ new_n225 pv47_12_ new_n228 new_n226 new_n369
+---01 0
+--1-1 0
+11--- 0
+.names pv133_10_ new_n243 new_n245 new_n293 pv84_27_ new_n370
+01111 1
+.names pv133_10_ pv133_9_ pv133_7_ pv49_0_ new_n372 pv134_0_
+----0 1
+0001- 1
+.names new_n244 pv48_0_ pv133_10_ new_n234 new_n373 new_n372
+---01 1
+--1-1 1
+00--1 1
+.names pv133_9_ pv116_0_ pv84_0_ pv133_10_ new_n373
+--11 0
+11-0 0
+.names new_n376 new_n377 new_n292 new_n375 new_n378 pv165_0_
+--100 0
+11-00 0
+.names new_n293 new_n258 pv116_17_ new_n375
+111 1
+.names new_n222 pv47_17_ new_n218 pv47_6_ new_n376
+--11 0
+01-- 0
+.names pv47_9_ new_n225 pv47_2_ new_n228 new_n226 new_n377
+---01 0
+--1-1 0
+11--- 0
+.names pv133_10_ new_n243 new_n245 new_n293 pv84_17_ new_n378
+01111 1
+.names new_n280 new_n380 new_n381 new_n249 new_n382 pv197_1_
+---10 0
+011-0 0
+.names pv47_25_ new_n225 new_n218 pv47_22_ new_n380
+--11 0
+11-- 0
+.names new_n222 pv84_1_ new_n226 pv47_18_ new_n381
+--11 0
+01-- 0
+.names new_n250 new_n258 pv116_1_ new_n382
+111 1
+.names pv84_29_ new_n273 pv116_12_ new_n258 new_n272 pv212_12_
+---01 0
+--0-1 0
+00--- 0
+.names new_n234 new_n385 new_n386 new_n388 new_n390 pv146_0_
+-01-1 0
+-010- 0
+0--11 0
+.names pv15_11_ new_n228 new_n226 new_n385
+-01 1
+1-1 1
+.names pv47_4_ new_n225 pv47_1_ new_n218 new_n387 new_n386
+----1 0
+--11- 0
+11--- 0
+.names new_n222 pv47_12_ new_n387
+01 1
+.names pv133_2_ new_n236 new_n389 new_n388
+-01 1
+1-1 1
+.names pv133_3_ pv133_1_ new_n233 pv133_10_ new_n389
+--00 1
+01-0 1
+.names new_n243 new_n245 pv84_12_ pv116_12_ new_n258 new_n390
+---11 0
+111-- 0
+.names new_n393 new_n394 new_n292 new_n392 new_n395 pv165_1_
+--100 0
+11-00 0
+.names pv133_10_ new_n243 new_n245 new_n293 pv84_18_ new_n392
+01111 1
+.names new_n222 pv47_18_ new_n218 pv47_7_ new_n393
+--11 0
+01-- 0
+.names new_n225 pv47_10_ pv47_3_ new_n228 new_n226 new_n394
+---01 0
+--1-1 0
+11--- 0
+.names new_n293 new_n258 pv116_18_ new_n395
+111 1
+.names new_n280 new_n397 new_n398 new_n249 new_n399 pv197_0_
+---10 0
+011-0 0
+.names pv47_24_ new_n225 new_n218 pv47_21_ new_n397
+--11 0
+11-- 0
+.names new_n222 pv84_0_ new_n226 pv47_17_ new_n398
+--11 0
+01-- 0
+.names new_n250 new_n258 pv116_0_ new_n399
+111 1
+.names pv84_30_ new_n273 pv116_13_ new_n258 new_n272 pv212_13_
+---01 0
+--0-1 0
+00--- 0
+.names new_n403 new_n404 new_n292 new_n402 new_n405 pv165_6_
+--100 0
+11-00 0
+.names pv133_10_ new_n243 new_n245 new_n293 pv84_23_ new_n402
+01111 1
+.names new_n222 pv47_23_ new_n218 pv47_12_ new_n403
+--11 0
+01-- 0
+.names new_n225 pv47_15_ pv47_8_ new_n228 new_n226 new_n404
+---01 0
+--1-1 0
+11--- 0
+.names new_n293 new_n258 pv116_23_ new_n405
+111 1
+.names new_n408 new_n409 new_n292 new_n407 new_n410 pv165_13_
+--100 0
+11-00 0
+.names new_n293 new_n258 pv116_30_ new_n407
+111 1
+.names new_n222 pv47_30_ new_n218 pv47_19_ new_n408
+--11 0
+01-- 0
+.names new_n225 pv47_22_ pv47_15_ new_n228 new_n226 new_n409
+---01 0
+--1-1 0
+11--- 0
+.names pv133_10_ new_n243 new_n245 new_n293 pv84_30_ new_n410
+01111 1
+.names new_n413 new_n414 new_n292 new_n412 new_n415 pv165_7_
+--100 0
+11-00 0
+.names pv133_10_ new_n243 new_n245 new_n293 pv84_24_ new_n412
+01111 1
+.names new_n222 pv47_24_ new_n218 pv47_13_ new_n413
+--11 0
+01-- 0
+.names new_n225 pv47_16_ pv47_9_ new_n228 new_n226 new_n414
+---01 0
+--1-1 0
+11--- 0
+.names new_n293 new_n258 pv116_24_ new_n415
+111 1
+.names new_n418 new_n419 new_n292 new_n417 new_n420 pv165_14_
+--100 0
+11-00 0
+.names pv133_10_ new_n243 new_n245 new_n293 pv84_31_ new_n417
+01111 1
+.names new_n222 pv47_31_ new_n218 pv47_20_ new_n418
+--11 0
+01-- 0
+.names new_n225 pv47_23_ pv47_16_ new_n228 new_n226 new_n419
+---01 0
+--1-1 0
+11--- 0
+.names new_n293 new_n258 pv116_31_ new_n420
+111 1
+.names new_n423 new_n424 new_n292 new_n422 new_n425 pv165_4_
+--100 0
+11-00 0
+.names pv133_10_ new_n243 new_n245 new_n293 pv84_21_ new_n422
+01111 1
+.names new_n222 pv47_21_ new_n218 pv47_10_ new_n423
+--11 0
+01-- 0
+.names new_n225 pv47_13_ pv47_6_ new_n228 new_n226 new_n424
+---01 0
+--1-1 0
+11--- 0
+.names new_n293 new_n258 pv116_21_ new_n425
+111 1
+.names new_n428 new_n429 new_n292 new_n427 new_n430 pv165_11_
+--100 0
+11-00 0
+.names pv133_10_ new_n243 new_n245 new_n293 pv84_28_ new_n427
+01111 1
+.names new_n222 pv47_28_ new_n218 pv47_17_ new_n428
+--11 0
+01-- 0
+.names new_n225 pv47_20_ pv47_13_ new_n228 new_n226 new_n429
+---01 0
+--1-1 0
+11--- 0
+.names new_n293 new_n258 pv116_28_ new_n430
+111 1
+.names new_n433 new_n434 new_n292 new_n432 new_n435 pv165_5_
+--100 0
+11-00 0
+.names pv133_10_ new_n243 new_n245 new_n293 pv84_22_ new_n432
+01111 1
+.names new_n222 pv47_22_ new_n218 pv47_11_ new_n433
+--11 0
+01-- 0
+.names new_n225 pv47_14_ pv47_7_ new_n228 new_n226 new_n434
+---01 0
+--1-1 0
+11--- 0
+.names new_n293 new_n258 pv116_22_ new_n435
+111 1
+.names new_n438 new_n439 new_n292 new_n437 new_n440 pv165_12_
+--100 0
+11-00 0
+.names new_n293 new_n258 pv116_29_ new_n437
+111 1
+.names new_n222 pv47_29_ new_n218 pv47_18_ new_n438
+--11 0
+01-- 0
+.names new_n225 pv47_21_ pv47_14_ new_n228 new_n226 new_n439
+---01 0
+--1-1 0
+11--- 0
+.names pv133_10_ new_n243 new_n245 new_n293 pv84_29_ new_n440
+01111 1
+.names new_n256 pv15_3_ new_n442 new_n346 new_n282 pv142_1_
+---1- 1
+--0-0 1
+11--0 1
+.names pv47_4_ new_n222 new_n443 new_n442
+-11 1
+0-1 1
+.names pv84_4_ new_n228 new_n219 new_n221 new_n443
+-011 0
+1-01 0
+.names new_n222 pv84_16_ new_n445 new_n447 new_n249 pv197_16_
+---1- 1
+--0-0 1
+01--0 1
+.names pv84_8_ new_n225 pv84_1_ new_n256 new_n446 new_n445
+----0 0
+--11- 0
+11--- 0
+.names pv84_5_ new_n228 new_n219 new_n221 new_n446
+-011 0
+1-01 0
+.names new_n250 new_n258 pv116_16_ new_n447
+111 1
+.names new_n280 new_n449 new_n450 new_n249 new_n451 pv197_29_
+---10 0
+011-0 0
+.names new_n225 pv84_21_ new_n256 pv84_14_ new_n449
+--11 0
+11-- 0
+.names new_n222 pv84_29_ new_n218 pv84_18_ new_n450
+--11 0
+01-- 0
+.names new_n250 new_n258 pv116_29_ new_n451
+111 1
+.names new_n273 pv84_22_ pv116_5_ new_n258 new_n272 pv212_5_
+---01 0
+--0-1 0
+00--- 0
+.names new_n258 pv116_5_ new_n454 new_n282 pv142_2_
+--00 1
+11-- 1
+.names new_n222 pv47_5_ pv15_4_ new_n256 new_n446 new_n454
+----0 0
+--11- 0
+01--- 0
+.names new_n250 new_n258 pv116_17_ new_n249 new_n456 pv197_17_
+---00 1
+111-- 1
+.names pv84_9_ new_n225 pv84_2_ new_n256 new_n457 new_n456
+----0 0
+--11- 0
+11--- 0
+.names pv84_6_ new_n228 new_n221 new_n219 new_n458 new_n457
+--0-0 1
+-1-10 1
+0--00 1
+.names new_n222 pv84_17_ new_n458
+01 1
+.names new_n280 new_n460 new_n249 new_n462 pv197_28_
+--10 0
+01-0 0
+.names new_n225 pv84_20_ pv84_13_ new_n256 new_n461 new_n460
+----0 0
+--11- 0
+11--- 0
+.names new_n219 pv84_17_ new_n221 pv84_28_ new_n222 new_n461
+---10 0
+011-- 0
+.names new_n250 new_n258 pv116_28_ new_n462
+111 1
+.names new_n273 pv84_21_ new_n346 new_n272 pv212_4_
+--01 0
+00-- 0
+.names new_n256 pv15_5_ new_n465 new_n290 new_n282 pv142_3_
+---1- 1
+--0-0 1
+11--0 1
+.names new_n222 pv47_6_ pv84_6_ new_n218 new_n280 new_n465
+----1 0
+--11- 0
+01--- 0
+.names new_n256 pv15_8_ new_n467 new_n276 new_n469 pv143_0_
+---1- 1
+--0-0 1
+11--0 1
+.names pv84_9_ new_n218 new_n280 new_n468 new_n467
+-001 1
+0-01 1
+.names new_n222 pv47_9_ new_n225 pv47_1_ new_n468
+--11 0
+01-- 0
+.names new_n233 new_n234 pv133_10_ new_n469
+000 1
+.names new_n225 pv84_10_ new_n471 new_n473 new_n249 pv197_18_
+---1- 1
+--0-0 1
+11--0 1
+.names new_n222 pv84_18_ pv84_3_ new_n256 new_n472 new_n471
+----0 0
+--11- 0
+01--- 0
+.names pv84_7_ new_n228 new_n219 new_n221 new_n472
+-011 0
+1-01 0
+.names new_n250 new_n258 pv116_18_ new_n473
+111 1
+.names new_n280 new_n475 new_n476 new_n249 new_n477 pv197_27_
+---10 0
+011-0 0
+.names pv84_19_ new_n225 new_n256 pv84_12_ new_n475
+--11 0
+11-- 0
+.names new_n222 pv84_27_ new_n218 pv84_16_ new_n476
+--11 0
+01-- 0
+.names new_n250 new_n258 pv116_27_ new_n477
+111 1
+.names new_n273 pv84_24_ new_n286 new_n272 pv212_7_
+--01 0
+00-- 0
+.names new_n256 pv15_1_ new_n485 new_n480 new_n486 pv136_1_
+---1- 1
+--0-0 1
+11--0 1
+.names new_n258 pv116_2_ pv52_0_ new_n484 new_n481 new_n480
+--111 1
+11-01 1
+.names new_n483 new_n482 new_n481
+01 1
+.names new_n233 new_n244 new_n234 pv133_8_ new_n482
+--10 0
+11-0 0
+.names pv133_10_ pv133_9_ pv133_8_ new_n483
+001 1
+.names new_n244 pv133_10_ pv133_9_ pv133_7_ new_n484
+0000 1
+.names new_n222 pv47_2_ pv84_2_ new_n218 new_n280 new_n485
+----1 0
+--11- 0
+01--- 0
+.names pv133_10_ new_n482 new_n486
+01 1
+.names new_n256 pv15_6_ new_n488 new_n286 new_n282 pv142_4_
+---1- 1
+--0-0 1
+11--0 1
+.names pv47_7_ new_n222 new_n472 new_n488
+-11 1
+0-1 1
+.names new_n250 new_n355 new_n492 new_n490 new_n249 pv197_19_
+---00 1
+--0-0 1
+11--- 1
+.names pv84_4_ new_n256 new_n491 new_n490
+-01 1
+0-1 1
+.names pv84_8_ new_n228 new_n219 new_n221 new_n491
+-011 0
+1-01 0
+.names new_n222 pv84_19_ new_n225 pv84_11_ new_n492
+--11 0
+01-- 0
+.names new_n280 new_n494 new_n495 new_n249 new_n496 pv197_26_
+---10 0
+011-0 0
+.names pv84_18_ new_n225 new_n256 pv84_11_ new_n494
+--11 0
+11-- 0
+.names new_n222 pv84_26_ new_n218 pv84_15_ new_n495
+--11 0
+01-- 0
+.names new_n250 new_n308 new_n496
+11 1
+.names new_n273 pv84_23_ new_n290 new_n272 pv212_6_
+--01 0
+00-- 0
+.names new_n234 pv121_17_ pv122_0_ new_n499 pv133_10_ pv214_0_
+---1- 1
+--1-1 1
+11--0 1
+.names pv133_10_ pv133_9_ pv133_7_ new_n244 new_n499
+0001 1
+.names new_n222 pv47_1_ new_n501 new_n503 new_n486 pv136_0_
+---0- 1
+--0-0 1
+01--0 1
+.names pv15_0_ new_n256 new_n502 new_n501
+-01 1
+0-1 1
+.names pv84_1_ new_n228 new_n219 new_n221 new_n502
+-011 0
+1-01 0
+.names new_n504 new_n482 pv50_0_ new_n483 new_n503
+--11 0
+01-0 0
+.names new_n258 pv116_1_ pv51_0_ new_n484 new_n504
+--11 0
+11-0 0
+.names new_n258 pv116_8_ new_n506 pv142_5_
+--1 1
+11- 1
+.names new_n256 pv15_7_ new_n507 new_n491 new_n282 new_n506
+---00 1
+--0-0 1
+11--0 1
+.names new_n222 pv47_8_ new_n225 pv47_0_ new_n507
+--11 0
+01-- 0
+.names new_n250 new_n258 pv116_12_ new_n509 pv197_12_
+---1 1
+111- 1
+.names new_n256 pv47_29_ new_n510 new_n502 new_n249 new_n509
+---00 1
+--0-0 1
+11--0 1
+.names new_n222 pv84_12_ new_n225 pv84_4_ new_n510
+--11 0
+01-- 0
+.names new_n250 new_n298 new_n280 new_n512 new_n249 pv197_25_
+---00 1
+--1-0 1
+11--- 1
+.names pv84_17_ new_n225 pv84_10_ new_n256 new_n513 new_n512
+----0 0
+--11- 0
+11--- 0
+.names new_n219 new_n221 pv84_14_ pv84_25_ new_n222 new_n513
+---10 0
+011-- 0
+.names new_n516 new_n515 new_n249 new_n518 pv197_30_
+--10 0
+11-0 0
+.names pv84_15_ new_n228 new_n226 new_n515
+--0 1
+01- 1
+.names new_n225 pv84_22_ pv84_19_ new_n218 new_n517 new_n516
+----1 0
+--11- 0
+11--- 0
+.names new_n222 pv84_30_ new_n517
+01 1
+.names new_n250 new_n258 pv116_30_ new_n518
+111 1
+.names pv84_18_ new_n273 pv116_1_ new_n258 new_n272 pv212_1_
+---01 0
+--0-1 0
+00--- 0
+.names new_n273 pv84_27_ pv116_10_ new_n258 new_n272 pv212_10_
+---01 0
+--0-1 0
+00--- 0
+.names new_n250 new_n258 pv116_13_ new_n249 new_n522 pv197_13_
+---00 1
+111-- 1
+.names new_n225 pv84_5_ pv47_30_ new_n256 new_n523 new_n522
+----0 0
+--11- 0
+11--- 0
+.names pv84_2_ new_n228 new_n221 new_n219 new_n524 new_n523
+--0-0 1
+-1-10 1
+0--00 1
+.names new_n222 pv84_13_ new_n524
+01 1
+.names new_n250 new_n258 pv116_24_ new_n249 new_n526 pv197_24_
+---00 1
+111-- 1
+.names pv84_9_ new_n228 new_n226 new_n528 new_n527 new_n526
+--001 1
+01-01 1
+.names new_n219 new_n221 pv84_13_ pv84_16_ new_n225 new_n527
+---11 0
+011-- 0
+.names new_n222 pv84_24_ new_n528
+01 1
+.names new_n531 new_n530 new_n249 new_n533 pv197_31_
+--10 0
+11-0 0
+.names pv84_16_ new_n228 new_n226 new_n530
+--0 1
+01- 1
+.names pv84_23_ new_n225 pv84_20_ new_n218 new_n532 new_n531
+----1 0
+--11- 0
+11--- 0
+.names new_n222 pv84_31_ new_n532
+01 1
+.names new_n250 new_n258 pv116_31_ new_n533
+111 1
+.names pv84_17_ new_n273 pv116_0_ new_n258 new_n272 pv212_0_
+---01 0
+--0-1 0
+00--- 0
+.names new_n273 pv84_28_ pv116_11_ new_n258 new_n272 pv212_11_
+---01 0
+--0-1 0
+00--- 0
+.names new_n250 new_n328 new_n538 new_n537 new_n249 pv197_14_
+---00 1
+--0-0 1
+11--- 1
+.names pv47_31_ new_n256 pv84_3_ new_n218 new_n280 new_n537
+----1 0
+--11- 0
+11--- 0
+.names new_n222 pv84_14_ new_n225 pv84_6_ new_n538
+--11 0
+01-- 0
+.names new_n250 new_n258 pv116_23_ new_n540 pv197_23_
+---1 1
+111- 1
+.names new_n218 pv84_12_ new_n542 new_n541 new_n249 new_n540
+---00 1
+--0-0 1
+11--0 1
+.names pv84_8_ new_n228 new_n219 new_n221 new_n541
+-011 0
+1-11 0
+.names new_n222 pv84_23_ new_n225 pv84_15_ new_n542
+--11 0
+01-- 0
+.names new_n273 pv84_20_ new_n281 new_n272 pv212_3_
+--01 0
+00-- 0
+.names new_n546 pv121_16_ pv119_0_ new_n545 pv133_10_ pv213_0_
+--1-1 1
+-1-10 1
+1--00 1
+.names pv133_8_ new_n234 new_n545
+01 1
+.names new_n244 pv133_9_ new_n546
+00 1
+.names new_n225 pv84_7_ new_n548 new_n549 new_n249 pv197_15_
+---1- 1
+--0-0 1
+11--0 1
+.names new_n222 pv84_15_ pv84_0_ new_n256 new_n443 new_n548
+----0 0
+--11- 0
+01--- 0
+.names new_n250 new_n258 pv116_15_ new_n549
+111 1
+.names new_n551 new_n553 new_n249 new_n552 pv197_22_
+--10 0
+11-0 0
+.names pv84_7_ new_n256 pv84_11_ new_n218 new_n280 new_n551
+----1 0
+--11- 0
+11--- 0
+.names new_n250 new_n258 pv116_22_ new_n552
+111 1
+.names new_n222 pv84_22_ new_n225 pv84_14_ new_n553
+--11 0
+01-- 0
+.names pv84_19_ new_n273 pv116_2_ new_n258 new_n272 pv212_2_
+---01 0
+--0-1 0
+00--- 0
+.end

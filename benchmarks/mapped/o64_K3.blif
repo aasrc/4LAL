@@ -1,0 +1,211 @@
+# Benchmark "top" written by ABC on Sat Nov 28 13:01:19 2026
+.model top
+.inputs i_89_ i_76_ i_63_ i_50_ i_75_ i_64_ i_78_ i_61_ i_99_ i_77_ i_62_ \
+ i_40_ i_120_ i_72_ i_67_ i_121_ i_71_ i_68_ i_122_ i_74_ i_65_ i_30_ \
+ i_123_ i_73_ i_66_ i_124_ i_94_ i_81_ i_125_ i_93_ i_82_ i_20_ i_126_ \
+ i_92_ i_83_ i_69_ i_9_ i_127_ i_91_ i_84_ i_128_ i_98_ i_85_ i_10_ i_7_ \
+ i_129_ i_97_ i_86_ i_79_ i_8_ i_96_ i_87_ i_5_ i_95_ i_88_ i_6_ i_27_ \
+ i_14_ i_3_ i_39_ i_28_ i_13_ i_4_ i_119_ i_108_ i_25_ i_12_ i_1_ i_118_ \
+ i_109_ i_26_ i_11_ i_2_ i_117_ i_106_ i_90_ i_49_ i_23_ i_18_ i_116_ \
+ i_107_ i_24_ i_17_ i_0_ i_115_ i_104_ i_21_ i_16_ i_114_ i_105_ i_80_ \
+ i_59_ i_22_ i_15_ i_113_ i_102_ i_58_ i_45_ i_32_ i_112_ i_103_ i_57_ \
+ i_46_ i_31_ i_111_ i_100_ i_70_ i_56_ i_47_ i_34_ i_110_ i_101_ i_55_ \
+ i_48_ i_33_ i_19_ i_54_ i_41_ i_36_ i_60_ i_53_ i_42_ i_35_ i_52_ i_43_ \
+ i_38_ i_29_ i_51_ i_44_ i_37_
+.outputs o_0_
+.names new_n134 new_n166 new_n190 o_0_
+111 0
+.names new_n135 new_n143 new_n151 new_n134
+111 1
+.names new_n136 new_n139 new_n141 new_n135
+111 1
+.names i_9_ i_73_ new_n137 new_n136
+-01 1
+0-1 1
+.names i_5_ i_69_ new_n138 new_n137
+-00 1
+0-0 1
+.names i_72_ i_8_ new_n138
+11 1
+.names i_38_ i_102_ new_n140 new_n139
+-00 1
+0-0 1
+.names i_40_ i_104_ new_n140
+11 1
+.names i_35_ i_99_ new_n142 new_n141
+-00 1
+0-0 1
+.names i_111_ i_47_ new_n142
+11 1
+.names new_n144 new_n147 new_n149 new_n143
+111 1
+.names i_103_ i_39_ new_n145 new_n144
+-01 1
+0-1 1
+.names i_36_ i_100_ new_n146 new_n145
+-00 1
+0-0 1
+.names i_101_ i_37_ new_n146
+11 1
+.names i_42_ i_106_ new_n148 new_n147
+-00 1
+0-0 1
+.names i_112_ i_48_ new_n148
+11 1
+.names i_15_ i_79_ new_n150 new_n149
+-00 1
+0-0 1
+.names i_82_ i_18_ new_n150
+11 1
+.names new_n152 new_n159 new_n151
+11 1
+.names new_n153 new_n155 new_n157 new_n152
+111 1
+.names i_29_ i_93_ new_n154 new_n153
+-00 1
+0-0 1
+.names i_26_ i_90_ new_n154
+11 1
+.names i_23_ i_87_ new_n156 new_n155
+-00 1
+0-0 1
+.names i_96_ i_32_ new_n156
+11 1
+.names i_28_ i_92_ new_n158 new_n157
+-00 1
+0-0 1
+.names i_97_ i_33_ new_n158
+11 1
+.names new_n160 new_n162 new_n164 new_n159
+111 1
+.names i_80_ i_16_ new_n161 new_n160
+-00 1
+0-0 1
+.names i_74_ i_10_ new_n161
+11 1
+.names i_24_ i_88_ new_n163 new_n162
+-00 1
+0-0 1
+.names i_95_ i_31_ new_n163
+11 1
+.names i_27_ i_91_ new_n165 new_n164
+-00 1
+0-0 1
+.names i_98_ i_34_ new_n165
+11 1
+.names new_n167 new_n175 new_n183 new_n166
+111 1
+.names new_n168 new_n171 new_n173 new_n167
+111 1
+.names i_51_ i_115_ new_n169 new_n168
+-01 1
+0-1 1
+.names i_44_ i_108_ new_n170 new_n169
+-00 1
+0-0 1
+.names i_49_ i_113_ new_n170
+11 1
+.names i_55_ i_119_ new_n172 new_n171
+-00 1
+0-0 1
+.names i_120_ i_56_ new_n172
+11 1
+.names i_45_ i_109_ new_n174 new_n173
+-00 1
+0-0 1
+.names i_118_ i_54_ new_n174
+11 1
+.names new_n176 new_n179 new_n181 new_n175
+111 1
+.names i_128_ i_64_ new_n177 new_n176
+-01 1
+0-1 1
+.names i_57_ i_121_ new_n178 new_n177
+-00 1
+0-0 1
+.names i_63_ i_127_ new_n178
+11 1
+.names i_0_ i_129_ new_n180 new_n179
+-00 1
+0-0 1
+.names i_61_ i_125_ new_n180
+11 1
+.names i_58_ i_122_ new_n182 new_n181
+-00 1
+0-0 1
+.names i_124_ i_60_ new_n182
+11 1
+.names new_n184 new_n186 new_n188 new_n183
+111 1
+.names i_110_ i_46_ new_n185 new_n184
+-00 1
+0-0 1
+.names i_117_ i_53_ new_n185
+11 1
+.names i_43_ i_107_ new_n187 new_n186
+-00 1
+0-0 1
+.names i_116_ i_52_ new_n187
+11 1
+.names i_19_ i_83_ new_n189 new_n188
+-00 1
+0-0 1
+.names i_68_ i_4_ new_n189
+11 1
+.names new_n191 new_n204 new_n211 new_n190
+111 1
+.names new_n192 new_n195 new_n198 new_n191
+111 1
+.names i_11_ i_75_ new_n193 new_n192
+-01 1
+0-1 1
+.names i_1_ i_65_ new_n194 new_n193
+-00 1
+0-0 1
+.names i_66_ i_2_ new_n194
+11 1
+.names i_3_ i_67_ new_n196 new_n195
+-01 1
+0-1 1
+.names i_70_ i_6_ new_n197 new_n196
+-00 1
+0-0 1
+.names i_78_ i_14_ new_n197
+11 1
+.names new_n203 new_n201 new_n199 new_n198
+011 1
+.names i_41_ i_105_ new_n200 new_n199
+-00 1
+0-0 1
+.names i_50_ i_114_ new_n200
+11 1
+.names i_12_ i_76_ new_n202 new_n201
+-00 1
+0-0 1
+.names i_77_ i_13_ new_n202
+11 1
+.names i_86_ i_22_ new_n203
+11 1
+.names new_n205 new_n207 new_n209 new_n204
+111 1
+.names i_84_ i_20_ new_n206 new_n205
+-00 1
+0-0 1
+.names i_85_ i_21_ new_n206
+11 1
+.names i_7_ i_71_ new_n208 new_n207
+-00 1
+0-0 1
+.names i_81_ i_17_ new_n208
+11 1
+.names i_94_ i_30_ new_n210 new_n209
+-00 1
+0-0 1
+.names i_89_ i_25_ new_n210
+11 1
+.names i_126_ i_62_ new_n212 new_n211
+-00 1
+0-0 1
+.names i_123_ i_59_ new_n212
+11 1
+.end

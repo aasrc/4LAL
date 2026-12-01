@@ -1,0 +1,22 @@
+network t-gates / longest series path from a clock (counted; buffers of the register left out)
+| gate | kind | A clock, uniform | B clock, refined | S steered | F Frank's form (4L.cir) |
+|---|---|---|---|---|---|
+| AND2 (y = a.b) | new line | 16 / 2 | 6 / 2 | - | 6 (L4_ANDG) |
+| AND3 | new line | 24 / 3 | 12 / 3 | - | - |
+| AND4 | new line | 32 / 4 | 18 / 4 | - | - |
+| OR2 | new line | 16 / 2 | 6 / 2 | - | 6 (L4_ORC less buffers) |
+| OR3 | new line | 24 / 3 | 12 / 3 | - | 12 (L4_OR3C less buffers) |
+| OR4 | new line | 32 / 4 | 18 / 4 | - | - |
+| XOR2 (new line; S: b ? -a : a) | new line | 32 / 2 | 28 / 2 | 8 / 2 | - |
+| XOR3 (full-adder sum) | new line | 96 / 3 | 90 / 4, 96 / 3 | - | - |
+| MAJ3 (full-adder carry) | new line | 48 / 2 | 44 / 3, 48 / 2 | - | - |
+| MUX (s ? b : a) | new line | 32 / 2 | 28 / 2 | 8 / 2 | - |
+| AO22 (ab + cd) | new line | 32 / 2 | 28 / 2 | - | - |
+| NOT (rail swap) | in place | 0 / 0 | - | 0 / 0 | 0 (wiring) |
+| CNOT (t ^= c) | in place | 64 / 2 | - | 16 / 2 | 16 (L4_CNOT, + the control's 8) |
+| Toffoli (t ^= a.b) | in place | 96 / 3 | - | 32 / 3 | - |
+| Toffoli, 3 controls (t ^= a.b.c) | in place | 128 / 4 | - | 48 / 4 | - |
+| Peres (b ^= a; c ^= a.b) | in place | 160 / 3 | - | 48 / 3 | 64 (L4_PERES1 (one phase)) |
+| 3-bit increment (a ^= 1; b ^= a; c ^= a.b) | in place | 160 / 3 | - | 48 / 3 | 64 (L4_PERES1 + a rail swap) |
+| Fredkin (x <-> y if c) | in place | 128 / 2 | - | 32 / 2 | 88 (L4_FRED1) |
+| MAJ, Cuccaro (a ^= c; b ^= c; then c ^= a.b) | in place | 224 / 3 | - | 64 / 3 | - |

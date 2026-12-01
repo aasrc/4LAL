@@ -1,0 +1,296 @@
+* aaend.cir -- the control script every bench in this repository runs last (included at the end of the bench, after
+* aa.cir): it runs the transient analysis for each value of the bench's sweep, evaluates the bench's checks, writes the energy
+* lines and the plots, and prints SIM COMPLETE when every run reached the end of the .TRAN. Shared with the authors'
+* other decks, hence branches this repository does not use. ngspice reads nothing after .END.
+
+.control
+setcs fpre = "f"                                           $ plot-file prefixes for the gnuplot lines below; the folder is dir from th.cir
+setcs clkpre = "clock"                                     $ (a prefix must be a variable: ngspice would read sep followed by f as one name)
+
+if 0
+plot                                                        $ plot clock current
++ title "Clock current Md $&pMD, $&pHz Hz, $&fstp C, Rmp $&rmpu us, $&pVdd V, x$&pWd, $&pCb pf, $&tste ns"
++ ylimit -200u 200u
++ I(Vphi0P) I(Vphi0f) I(Vphi1P) I(Vphi2P) I(Vphi2f) I(Vphi3P) I(Vphi4f) I(Vphi4P) I(Vphi5P) I(Vphi6f) I(Vphi6P) I(Vphi7P)
+end
+
+if 0
+plot                                                        $ plot instantaneous energy consumption
++ title "Dissipation Md $&pMD, $&pHz Hz, $&fstp C, Rmp $&rmpu us, $&pVdd V, x$&pWd, $&pCb pf, $&tste ns" v(16) v(20)
+end
+
+if 0
+if ppMD = 2
+gnuplot $dir$sep$fpre$&loop+engy$&pMD 
++ title "Cum. dissipation Md $&pMD, $&pHz Hz, $&fstp C, Rmp $&rmpu us, $&pVdd V, x$&pWd, $&pCb pf, $&tste ns" v(17) v(21)
++ ylimit 0 200n
+else
+if ppMD = 3
+gnuplot $dir$sep$fpre$&loop+engy$&pMD 
++ title "Cum. dissipation Md $&pMD, $&pHz Hz, $&fstp C, Rmp $&rmpu us, $&pVdd V, x$&pWd, $&pCb pf, $&tste ns" v(17) v(21)
++ ylimit 0 3.5e-8
+else
+if ppMD = 4
+gnuplot $dir$sep$fpre$&loop+engy$&pMD 
++ title "Cum. dissipation Md $&pMD, $&pHz Hz, $&fstp C, Rmp $&rmpu us, $&pVdd V, x$&pWd, $&pCb pf, $&tste ns" v(17) v(21)
++ ylimit 0 5e-11
+else
+if ppMD = 5
+gnuplot $dir$sep$fpre$&loop+engy$&pMD 
++ title "Cum. dissipation Md $&pMD, $&pHz Hz, $&fstp C, Rmp $&rmpu us, $&pVdd V, x$&pWd, $&pCb pf, $&tste ns" v(17) v(21)
+else
+gnuplot $dir$sep$fpre$&loop+engy$&pMD 
++ title "Cum. dissipation Md $&pMD, $&pHz Hz, $&fstp C, Rmp $&rmpu us, $&pVdd V, x$&pWd, $&pCb pf, $&tste ns" v(17) v(21)
++ ylimit 0 2e-12 $ 3e-11
+end
+end
+end
+end
+end
+
+let s=.9/pVdd                                               $ for FIG3 use .67/pVdd (otherwise .9)
+let u=.9/(pVdd+1.2+1.2)
+let h=.9/5/pVdd
+let q=.9/9.99
+let r=.9/49.99
+
+if 0
+gnuplot $dir$sep$fpre$&loop+sin$&pMD ylimit 0 7 $ xlimit 0 500u
++ title "Controlled register - clocks clamps"
++ v(516)*h+ 0+12*.25
++ v(119)*h+ 0+9*.25
+
++ v(117)*h+ 0+7*.25
++ (2-v(213))*5*h+ 0+7*.25
++ v(213)*5*h+ 0+7*.25
+
++ v(116)*h+ 0+6*.25
++ (2-v(212))*5*h+ 0+6*.25
++ v(212)*5*h+ 0+6*.25
+
++ v(115)*h+ 0+5*.25
++ (2-v(211))*5*h+ 0+5*.25
++ v(211)*5*h+ 0+5*.25
+
++ v(114)*h+ 0+4*.25
++ (2-v(210))*5*h+ 0+4*.25
++ v(210)*5*h+ 0+4*.25
+
++ v(113)*h+ 0+3*.25
++ v(313)*h+ 0+3*.25
++ v(317)*h+ 0+3*.25
+
++ v(112)*h+ 0+2*.25
++ v(312)*h+ 0+2*.25
++ v(316)*h+ 0+2*.25
+
++ v(111)*h+ 0+1*.25
++ v(311)*h+ 0+1*.25
++ v(315)*h+ 0+1*.25
+
++ v(110)*h+ 0+0*.25
++ v(310)*h+ 0+0*.25
++ v(314)*h+ 0+0*.25
+
+end
+if 0                                                        $ (FIG1 set to 0)
+if ppMD = 2
+gnuplot $dir$sep$fpre$&loop+btim$&pMD ylimit 0 7 $ xlimit 0 2000u
++ title "Bus timing Md $&pMD, $&pHz Hz, $&fstp C, Rmp $&rmpu us, $&pVdd V, x$&pWd, $&pCb pf, $&tste ns"
++ v(ppF)*r+ 4.55+.000*10
++ v( pX)*r+ 4.55+.000*10+.005*10
++ v(ppE)*r+ 4.55+.025*10
++ v(ppD)*r+ 4.55+.050*10
++ v(ppC)*r+ 4.55+.075*10
++ v(ppB)*r+ 4.55+.100*10
++ v(ppA)*r+ 4.55+.125*10
++ v(pp9)*r+ 4.55+.150*10
++ v(pp8)*r+ 4.55+.175*10
++ v(110)*r+ 4.55+.200*10                                    $ reference non data controlled clock
++ v(inv)*q+ 2.55                                            $ Comparison with CMOS
++ v(bsT)*q+ 0.55                                            $ Bus lines true/complement. Complement does not have a load cap
+else
+if ppNote=0
+gnuplot $dir$sep$fpre$&loop+btim$&pMD ylimit 0 7 $ xlimit 0 2000u
++ title "Bus timing Md $&pMD, $&pHz Hz, $&fstp C, Rmp $&rmpu us, $&pVdd V, x$&pWd, $&pCb pf, $&tste ns"
++ v(ppF)*h+ 4.55+.000*10
++ v( pX)*h+ 4.55+.000*10+.005*10
++ v(ppE)*h+ 4.55+.025*10
++ v(ppD)*h+ 4.55+.050*10
++ v(ppC)*h+ 4.55+.075*10
++ v(ppB)*h+ 4.55+.100*10
++ v(ppA)*h+ 4.55+.125*10
++ v(pp9)*h+ 4.55+.150*10
++ v(pp8)*h+ 4.55+.175*10
++ v(110)*h+ 4.55+.200*10                                    $ reference non data controlled clock
++ v(119)*s+2                                                $ Comparison with CMOS
++ v(inv)*s+1
++ v(bsT)*s                                                  $ Bus lines true/complement. Complement does not have a load cap
+else
+gnuplot $dir$sep$fpre$&loop+btim$&pMD ylimit 0 7 $ xlimit 0 2000u
++ title "Bus timing Md $&pMD, $&pHz Hz, $&fstp C, Rmp $&rmpu us, $&pVdd V, x$&pWd, $&pCb pf, $&tste ns"
++ (v(120)+1.2)*u+6
++
++ v(SAT)*s+5.1                                              $ flow chart group A note note                     
++ v(SCT)*s+5.05                                             $ flow chart group B note rest   
++ v(SET)*s+5                                                $ flow chart group C rest note   
++
++ v(110)*h+4.5                                              $ clock ref
++ v(ppA)*h+4.25                                             $ data-controlled clock group A note note
++ v( pX)*h+4.05
++ v(ppF)*h+4
++ v(uuA)*h+3.75                                             $ data-controlled clock group B note rest
++ v( uX)*h+3.55
++ v(uuF)*h+3.50
++ v(wwA)*h+3.25                                             $ data-controlled clock group C rest note
++ v( wX)*h+3.05
++ v(wwF)*h+3.00
++
++ v(bsT)*s + 2                                              $ one bit of AL/bus
++ v(121)*s + 1                                              $ prime line
++ v(122)*s + 0                                              $ modeled qubit excitation
+end
+end
+end
+
+if 0
+gnuplot $dir$sep$clkpre$&loop+2LAL2S$&pMD
++ title "clock fcn"
++ clock(S0)                                                 $ why doesn't this work?
+let foo = clock(S0)
+echo $&foo
+end
+
+if 0                                                        $ this line controls printout of the 410-series lines in 2L, which excludes FIG3 / TST=2
+
+if 0
+gnuplot $dir$sep$fpre$&loop+e4lc$&pMD 
++ title "Cum. diss. 4lc Md $&pMD, $&pHz Hz, $&fstp C, Rmp $&rmpu us, $&pVdd V, x$&pWd, $&pCb pf, $&tste ns" v(17) v(21)
++ ylimit 0 1.5e-10
+
+gnuplot $dir$sep$fpre$&loop+p4lc$&pMD 
++ title "4lc pwr Md $&pMD, $&pHz Hz, $&fstp C, Rmp $&rmpu us, $&pVdd V, x$&pWd, $&pCb pf, $&tste ns"
++ ylimit -2e-5 5e-5
++ I(V0)*(V(GD)-V(S0)) I(V1)*(V(GD)-V(S1)) I(V2)*(V(GD)-V(S2)) I(V3)*(V(GD)-V(S3))
++ I(V0)*(V(GD)-V(S0))+I(V1)*(V(GD)-V(S1))+I(V2)*(V(GD)-V(S2))+I(V3)*(V(GD)-V(S3))
+
+gnuplot $dir$sep$fpre$&loop+dv4lc$&pMD 
++ title "4lc r drop Md $&pMD, $&pHz Hz, $&fstp C, Rmp $&rmpu us, $&pVdd V, x$&pWd, $&pCb pf, $&tste ns" V(P0)-V(Q0) V(P1)-V(Q1) V(P2)-V(Q2) V(P3)-V(Q3)
+end
+end
+
+if 0                                                        $ set to 1 for FIG3
+gnuplot $dir$sep$fpre$&loop+casc$&pMD 
++ title "FIG3 Clock Md $&pMD, $&pHz Hz, $&fstp C, Rmp $&rmpu us, $&pVdd V, x$&pWd, $&pCb pf, $&tste ns"
++ j0*s+3                                            $ two groups of eight so corresponding traces have the same color
++ j1s*s+2
++ j1m*s+2
++ j1f*s+2
++ j2*s+1
++ j3s*s+0
++ j3m*s+0
++ j3f*s+0
++ V(d1ST)*s-1
++ V(d1SC)*s-1
++ V(d1FT)*s-2
++ V(d1FC)*s-2
++ V(d2T)*s-3
++ V(d2C)*s-3
++ V(m1T)*s-4
++ V(m1C)*s-4
++ V(d3ST)*s-5
++ V(d3SC)*s-5
++ V(d3FT)*s-6
++ V(d3FC)*s-6
+end
+
+if 0
+gnuplot $dir$sep$fpre$&loop+clk$&pMD
++ title "4LC Clock Analysis Md $&pMD, $&pHz Hz, $&fstp C, Rmp $&rmpu us, $&pVdd V, x$&pWd, $&pCb pf, $&tste ns"
++ Q0*.8/pVdd+3
++ Q1*.8/pVdd+2
++ Q2*.8/pVdd+1
++ Q3*.8/pVdd+0
++ P0*.8/pVdd+3.010
++ P1*.8/pVdd+2.010
++ P2*.8/pVdd+1.010
++ P3*.8/pVdd+0.010
+end
+
+if 0
+plot ylimit 0 7 $ xlimit 0 500u
++ title "Controlled register - clocks clamps"
++ v(ppF)*h+ 4.55+.000*10
++ v( pX)*h+ 4.55+.000*10+.005*10
++ v(ppE)*h+ 4.55+.025*10
++ v(ppD)*h+ 4.55+.050*10
++ v(ppC)*h+ 4.55+.075*10
++ v(ppB)*h+ 4.55+.100*10
++ v(ppA)*h+ 4.55+.125*10
++ v(pp9)*h+ 4.55+.150*10
++ v(pp8)*h+ 4.55+.175*10
++ v( pX)*h+ 4.55+.175*10+.005*10
++ v(736)*h+ 1.55+.000*10                                    $ Clamps of data-controlled clock
++ v(735)*h+ 1.55+.025*10
++ v(734)*h+ 1.55+.050*10
++ v(733)*h+ 1.55+.075*10
++ v(732)*h+ 1.55+.100*10
++ v(731)*h+ 1.55+.125*10
++ v(730)*h+ 1.55+.150*10
++ v(737)*h+ 1.55+.175*10
++
++ v(uu8)*h+2.55
++
++ v(SXT)*h+ 0.55
++ v(SXC)*h+ 0.55+.05
++ v(SPT)*h+ 0.55+.1
++ v(SPC)*h+ 0.55+.15
+end
+
+if 0
+plot ylimit 0 7 $ xlimit 0 500u
++ title "3-stage Q2LAL/S2LAL inverting shift register"
++ v(ppF)*h+ 4.55+.000*10
++ v( pX)*h+ 4.55+.000*10+.005*10
++ v(ppE)*h+ 4.55+.025*10
++ v(ppD)*h+ 4.55+.050*10
++ v(ppC)*h+ 4.55+.075*10
++ v(ppB)*h+ 4.55+.100*10
++ v(ppA)*h+ 4.55+.125*10
++ v(pp9)*h+ 4.55+.150*10
++ v(pp8)*h+ 4.55+.175*10
++ v( pX)*h+ 4.55+.175*10+.005*10
++ v(717)*h+ 1.55+.000*10
++ v(716)*h+ 1.55+.025*10
++ v(715)*h+ 1.55+.050*10
++ v(714)*h+ 1.55+.075*10
++ v(713)*h+ 1.55+.100*10
++ v(712)*h+ 1.55+.125*10
++ v(711)*h+ 1.55+.150*10
++ v(710)*h+ 1.55+.175*10
++
++ v(uu8)*s+2.55
++ v(SAT)*s+ 0.55
++ v(SAC)*s+ 0.55+.05
+end
+
+rusage time>>"$dir$sep$fn2"
+rusage time>>$fn2
+rusage time>>"$dir$sep$fn4"
+rusage time>>$fn4
+rusage time
+
+if simok eq 0
+  echo "SIM ABORTED run $&loop yvar $&pyvar: stopped at $&simend of $&simstop s; ignore any checks, failures or RESULT above for this run"
+end
+let loop = loop + 1
+end
+if simshort gt 0
+  echo "SIM ABORTED $&simshort of $&limit runs did not reach the end; do not believe a 0 failures line from those runs"
+else
+  echo "SIM COMPLETE all $&limit runs reached the end"
+end
+
+.endc
+
+.END

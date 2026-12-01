@@ -1,0 +1,611 @@
+# Benchmark "top" written by ABC on Thu Nov 26 00:25:34 2026
+.model top
+.inputs pa1 pb2 pc3 pd4 pp pa0 pb3 pc2 pe4 pq pa3 pb0 pc1 pf4 pr pa2 pb1 \
+ pc0 pg4 ps pd0 pe1 pf2 pg3 pt pa4 pd1 pe0 pf3 pg2 pu pb4 pd2 pe3 pf0 pg1 \
+ pv pc4 pd3 pe2 pf1 pg0 pw ph0 pi1 pj2 pk3 px ph1 pi0 pj3 pk2 py ph2 pi3 \
+ pj0 pk1 pz ph3 pi2 pj1 pk0 ph4 pl0 pm1 pn2 po3 pl1 pm0 pn3 po2 pl2 pm3 pn0 \
+ po1 pl3 pm2 pn1 po0 pq1 pr2 ps3 pp1 pr3 ps2 pb pp2 pq3 pr0 ps1 pc pp3 pq2 \
+ pr1 ps0 pd pt0 pu1 pv2 pw3 pe pt1 pu0 pv3 pw2 pf pt2 pu3 pv0 pw1 pg pt3 \
+ pu2 pv1 pw0 ph px0 py1 pz2 pi px1 py0 pz3 pj px2 py3 pz0 pk px3 py2 pz1 pl \
+ pm pn po
+.outputs pe5 pf6 pg7 pd5 pf7 pg6 pd6 pe7 pg5 pd7 pe6 pf5 pa5 pb6 pc7 pb7 \
+ pc6 pa7 pc5 pa6 pb5 pl4 pm5 pn6 po7 pa8 pl5 pm4 pn7 po6 pb8 pl6 pm7 pn4 \
+ po5 pc8 pl7 pm6 pn5 po4 pi5 pj6 pk7 ph5 pi4 pj7 pk6 ph6 pi7 pj4 pk5 ph7 \
+ pi6 pj5 pk4 pt4 pu5 pv6 pw7 pt5 pu4 pv7 pw6 pt6 pu7 pv4 pw5 pt7 pu6 pv5 \
+ pw4 pp4 pq5 pr6 ps7 pp5 pq4 pr7 ps6 pp6 pq7 pr4 ps5 pp7 pq6 pr5 ps4 px4 \
+ py5 pz6 px5 py4 pz7 px6 py7 pz4 px7 py6 pz5
+.names pv pj1 pb0 ps py1 pe5
+-1-00 1
+-11-0 1
+1-010 1
+.names po2 new_n238 py1 pk2 pf6
+-001 1
+0100 1
+1-01 1
+.names pe0 pf0 pg0 pp2 new_n239 new_n238
+---11 1
+001-1 1
+.names pm2 px1 pn2 pl2 new_n239
+0011 1
+.names pl3 pm3 new_n245 new_n244 new_n241 pg7
+--0-1 1
+-1-11 1
+1--01 1
+.names pv2 new_n242 py1 new_n243 new_n241
+-001 1
+1-01 1
+.names pd pe pc new_n242
+001 1
+.names pu0 pd pk1 pe new_n243
+--01 0
+01-0 0
+.names pk2 pj2 px1 new_n244
+-10 1
+1-0 1
+.names pc pd pe new_n245
+000 1
+.names pu pi1 pb0 ps py1 pd5
+-1-00 1
+-11-0 1
+1-010 1
+.names pk3 pl3 new_n245 new_n244 new_n248 pf7
+--0-1 1
+-1-11 1
+1--01 1
+.names pu2 new_n242 py1 new_n249 new_n248
+-001 1
+1-01 1
+.names pt0 pd pj1 pe new_n249
+--01 0
+01-0 0
+.names new_n245 px1 py1 pl2 pg6
+-000 1
+0-00 1
+1101 1
+.names pi2 new_n252 py1 pd6
+-10 1
+1-0 1
+.names pj2 pg0 pp2 po2 new_n239 new_n252
+--101 1
+-0-01 1
+1-011 1
+.names pj3 pk3 new_n245 new_n244 new_n254 pe7
+--0-1 1
+-1-11 1
+1--01 1
+.names pt2 new_n242 py1 new_n255 new_n254
+-001 1
+1-01 1
+.names ps0 pd pi1 pe new_n255
+--01 0
+01-0 0
+.names px pl1 pb0 ps py1 pg5
+-1-00 1
+-11-0 1
+1-010 1
+.names pi3 pj3 new_n245 new_n244 new_n258 pd7
+--0-1 1
+-1-11 1
+1--01 1
+.names ps2 new_n242 py1 new_n259 new_n258
+-001 1
+1-01 1
+.names pr0 pd ph1 pe new_n259
+--01 0
+01-0 0
+.names py1 new_n261 pj2 pe6
+001 1
+010 1
+.names pj2 new_n262 pp2 po2 new_n239 new_n261
+-1001 1
+1-011 1
+.names pf0 pe0 pg0 new_n262
+-11 1
+1-1 1
+.names pw pk1 pb0 ps py1 pf5
+-1-00 1
+-11-0 1
+1-010 1
+.names pp pf1 pr pi py1 pa5
+-1-00 1
+-10-0 1
+1-110 1
+.names pn0 ph2 pb6
+01 1
+.names pg ph3 pf ph py1 pc7
+-1-00 1
+-10-0 1
+1-110 1
+.names ph3 pg3 pf ph py1 pb7
+-1-00 1
+-10-0 1
+1-110 1
+.names pn0 pl0 pc6
+01 1
+.names pg3 pf3 pf ph py1 pa7
+-1-00 1
+-10-0 1
+1-110 1
+.names pt ph1 pb0 ps py1 pc5
+-1-00 1
+-11-0 1
+1-010 1
+.names new_n272 pe2 pn0 pf2 pa6
+-001 1
+0100 1
+1-01 1
+.names pi0 new_n277 new_n273 new_n275 pa2 new_n272
+----1 0
+--11- 0
+01--- 0
+.names pg4 pk0 pj0 pf4 new_n274 new_n273
+-0001 1
+-0111 1
+1-001 1
+1-111 1
+.names pa4 pb4 pc4 pz3 py3 new_n274
+11111 1
+.names pe4 pi0 new_n276 ph4 new_n275
+0011 1
+1111 1
+.names pk0 pg4 ph0 pd4 new_n276
+--00 0
+--11 0
+01-- 0
+.names ph0 pj0 pk0 pd2 pl0 new_n277
+00011 1
+.names pq pg1 pr pi py1 pb5
+-1-00 1
+-10-0 1
+1-110 1
+.names pg2 ph2 pc2 pn0 pl4
+--10 1
+11-0 1
+.names pv pr1 pb0 ps py1 pm5
+-1-00 1
+-10-0 1
+1-110 1
+.names pt2 ps2 ph pf py1 pn6
+-1-00 1
+-11-0 1
+1-010 1
+.names pt3 pu3 new_n245 new_n244 new_n283 po7
+--0-1 1
+-1-11 1
+1--01 1
+.names pd3 new_n242 py1 new_n284 new_n283
+-001 1
+1-01 1
+.names pc1 pd ps1 pe new_n284
+--01 0
+01-0 0
+.names new_n274 new_n286 pf4 new_n287 pa8
+-011 1
+0-11 1
+1101 1
+.names pd4 pe4 new_n286
+01 1
+.names pl0 pn0 new_n287
+00 1
+.names pu pq1 pb0 ps py1 pl5
+-1-00 1
+-10-0 1
+1-110 1
+.names pj pr0 pr pi py1 pm4
+-1-00 1
+-11-0 1
+1-010 1
+.names ps3 pt3 new_n245 new_n244 new_n291 pn7
+--0-1 1
+-1-11 1
+1--01 1
+.names pc3 new_n242 py1 new_n292 new_n291
+-001 1
+1-01 1
+.names pb1 pd pr1 pe new_n292
+--01 0
+01-0 0
+.names pu2 pt2 ph pf py1 po6
+-1-00 1
+-11-0 1
+1-010 1
+.names new_n274 new_n286 pf4 pg4 new_n287 pb8
+--011 1
+-0-11 1
+0--11 1
+11101 1
+.names px1 pi2 new_n252 py1 pq2 pl6
+--100 1
+-0001 1
+01-00 1
+1-001 1
+.names pr3 ps3 new_n245 new_n244 new_n297 pm7
+--0-1 1
+-1-11 1
+1--01 1
+.names pb3 new_n242 py1 new_n298 new_n297
+-001 1
+1-01 1
+.names pa1 pd pq1 pe new_n298
+--01 0
+01-0 0
+.names pk ps0 pr pi py1 pn4
+-1-00 1
+-11-0 1
+1-010 1
+.names px pt1 pb0 ps py1 po5
+-1-00 1
+-10-0 1
+1-110 1
+.names pd2 pl0 ph4 new_n302 pc8
+--11 1
+11-1 1
+.names ph2 pg2 pn0 pb new_n302
+-001 1
+0-01 1
+.names pq3 pr3 new_n245 new_n244 new_n304 pl7
+--0-1 1
+-1-11 1
+1--01 1
+.names pa3 new_n242 py1 new_n305 new_n304
+-001 1
+1-01 1
+.names pz0 pd pp1 pe new_n305
+--01 0
+01-0 0
+.names py1 new_n307 pr2 pm6
+001 1
+010 1
+.names px1 pi2 new_n252 pq2 new_n307
+--11 1
+01-1 1
+.names pw ps1 pb0 ps py1 pn5
+-1-00 1
+-10-0 1
+1-110 1
+.names pl pt0 pr pi py1 po4
+-1-00 1
+-11-0 1
+1-010 1
+.names pz pn1 pb0 ps py1 pi5
+-1-00 1
+-11-0 1
+1-010 1
+.names new_n312 new_n313 py1 po2 pj6
+-001 1
+0-01 1
+1100 1
+.names px1 new_n245 pl2 new_n312
+-01 1
+0-1 1
+.names pn2 pm2 new_n313
+11 1
+.names pp3 pq3 new_n245 new_n244 new_n315 pk7
+--0-1 1
+-1-11 1
+1--01 1
+.names pz2 new_n242 py1 new_n316 new_n315
+-001 1
+1-01 1
+.names py0 pd po1 pe new_n316
+--01 0
+01-0 0
+.names py pm1 pb0 ps py1 ph5
+-1-00 1
+-11-0 1
+1-010 1
+.names pa2 px1 pi4
+01 0
+.names po3 pp3 new_n245 new_n244 new_n320 pj7
+--0-1 1
+-1-11 1
+1--01 1
+.names py2 new_n242 py1 new_n321 new_n320
+-001 1
+1-01 1
+.names px0 pd pn1 pe new_n321
+--01 0
+01-0 0
+.names new_n312 new_n313 po2 py1 pp2 pk6
+--001 1
+-0-01 1
+0--01 1
+11100 1
+.names py1 new_n312 pm2 ph6
+001 1
+010 1
+.names pn3 po3 new_n245 new_n244 new_n325 pi7
+--0-1 1
+-1-11 1
+1--01 1
+.names px2 new_n242 py1 new_n326 new_n325
+-001 1
+1-01 1
+.names pw0 pd pm1 pe new_n326
+--01 0
+01-0 0
+.names new_n328 po0 new_n245 py1 pj4
+--00 0
+00-0 0
+.names px1 pr2 pq2 pi2 new_n328
+0111 1
+.names pt pp1 pb0 ps py1 pk5
+-1-00 1
+-10-0 1
+1-110 1
+.names pm3 pn3 new_n245 new_n244 new_n331 ph7
+--0-1 1
+-1-11 1
+1--01 1
+.names pw2 new_n242 py1 new_n332 new_n331
+-001 1
+1-01 1
+.names pv0 pd pl1 pe new_n332
+--01 0
+01-0 0
+.names new_n312 pm2 py1 pn2 pi6
+-001 1
+0-01 1
+1100 1
+.names pa0 po1 pb0 ps py1 pj5
+-1-00 1
+-11-0 1
+1-010 1
+.names new_n346 new_n336 py1 pk4
+-00 1
+1-0 1
+.names new_n343 new_n345 new_n337 pa2 new_n341 new_n336
+--100 0
+00-01 0
+.names new_n339 new_n338 new_n340 new_n337
+-11 1
+1-1 1
+.names pk0 pj0 pl2 pm2 new_n338
+-111 1
+1-01 1
+.names pi0 ph0 pl2 pn2 new_n339
+-111 1
+1-01 1
+.names pm2 pn2 po2 pp2 new_n340
+-000 1
+0-00 1
+.names new_n342 px1 new_n341
+00 1
+.names pr2 pq2 pi2 pk2 pj2 new_n342
+--000 1
+00-00 1
+.names pz1 pd0 pr2 pq2 new_n344 new_n343
+--0-1 1
+-0-01 1
+1--11 1
+.names pc0 pq2 pr2 pi2 new_n344
+--11 1
+11-1 1
+.names pr2 pq2 pi2 pi3 new_n345
+--00 1
+00-0 1
+.names pd0 pf2 pe2 pa2 pm0 new_n346
+00111 1
+11011 1
+.names pq py0 pr pi py1 pt4
+-1-00 1
+-11-0 1
+1-010 1
+.names new_n352 new_n349 new_n328 pz1 py1 pu5
+--1-0 1
+-1-00 1
+0--10 1
+.names new_n345 new_n351 new_n342 new_n350 new_n349
+--10 1
+00-0 1
+.names new_n339 new_n338 new_n340 px1 new_n342 new_n350
+---1- 1
+--0-1 1
+00--1 1
+.names pc0 pd0 pr2 pq2 pi2 new_n351
+-0101 1
+1-011 1
+10-11 1
+.names pj2 pk2 new_n345 new_n353 new_n350 new_n352
+--000 1
+00-00 1
+.names pc0 pq2 pd0 new_n344 new_n353
+--01 1
+11-1 1
+.names pb3 pa3 pf ph py1 pv6
+-1-00 1
+-10-0 1
+1-110 1
+.names pa4 pz3 py3 pb4 new_n287 pw7
+--011 1
+-0-11 1
+0--11 1
+11101 1
+.names new_n328 pn0 pt5
+00 0
+.names pj pz0 pr pi py1 pu4
+-1-00 1
+-10-0 1
+1-110 1
+.names pz3 py3 pa4 new_n287 pv7
+-011 1
+0-11 1
+1101 1
+.names pc3 pb3 pf ph py1 pw6
+-1-00 1
+-10-0 1
+1-110 1
+.names pz2 py2 ph pf py1 pt6
+-1-00 1
+-11-0 1
+1-010 1
+.names pz3 py3 new_n287 pu7
+011 1
+101 1
+.names pk pa1 pr pi py1 pv4
+-1-00 1
+-10-0 1
+1-110 1
+.names pb2 new_n364 new_n367 new_n287 pw5
+-101 1
+1-01 1
+.names pe4 new_n366 pd4 new_n365 pc4 new_n364
+01111 1
+.names pa4 pb4 pz3 py3 new_n365
+1111 1
+.names pf4 pg4 new_n366
+00 1
+.names pe4 new_n368 pb2 new_n366 py3 new_n367
+01111 1
+.names pd4 pa4 pb4 pc4 pz3 new_n368
+11111 1
+.names py3 new_n287 pt7
+01 1
+.names pg pz2 ph pf py1 pu6
+-1-00 1
+-11-0 1
+1-010 1
+.names pe2 pf2 new_n372 pa2 py1 pv5
+--0-0 1
+-0-10 1
+0--10 1
+.names pi0 new_n277 new_n273 new_n275 new_n372
+--11 0
+01-- 0
+.names pl pb1 pr pi py1 pw4
+-1-00 1
+-10-0 1
+1-110 1
+.names pm pu0 pr pi py1 pp4
+-1-00 1
+-11-0 1
+1-010 1
+.names pz pv1 pb0 ps py1 pq5
+-1-00 1
+-10-0 1
+1-110 1
+.names px2 pw2 ph pf py1 pr6
+-1-00 1
+-11-0 1
+1-010 1
+.names ph3 new_n242 new_n378 ps7
+-01 1
+1-1 1
+.names new_n244 px3 new_n245 new_n379 new_n378
+--01 1
+01-1 1
+.names pw1 pd pg1 py1 pe new_n379
+--100 1
+-0-00 1
+1--01 1
+.names py pu1 pb0 ps py1 pp5
+-1-00 1
+-10-0 1
+1-110 1
+.names pn pv0 pr pi py1 pq4
+-1-00 1
+-11-0 1
+1-010 1
+.names pw3 px3 new_n245 new_n244 new_n383 pr7
+--0-1 1
+-1-11 1
+1--01 1
+.names pg3 new_n242 py1 new_n384 new_n383
+-001 1
+1-01 1
+.names pf1 pd pv1 pe new_n384
+--01 0
+01-0 0
+.names py2 px2 ph pf py1 ps6
+-1-00 1
+-11-0 1
+1-010 1
+.names pv2 pu2 ph pf py1 pp6
+-1-00 1
+-11-0 1
+1-010 1
+.names pv3 pw3 new_n245 new_n244 new_n388 pq7
+--0-1 1
+-1-11 1
+1--01 1
+.names pf3 new_n242 py1 new_n389 new_n388
+-001 1
+1-01 1
+.names pe1 pd pu1 pe new_n389
+--01 0
+01-0 0
+.names po pw0 pr pi py1 pr4
+-1-00 1
+-11-0 1
+1-010 1
+.names new_n245 px1 py1 ps5
+--1 1
+11- 1
+.names pu3 pv3 new_n245 new_n244 new_n393 pp7
+--0-1 1
+-1-11 1
+1--01 1
+.names pe3 new_n242 py1 new_n394 new_n393
+-001 1
+1-01 1
+.names pd1 pd pt1 pe new_n394
+--01 0
+01-0 0
+.names pw2 pv2 ph pf py1 pq6
+-1-00 1
+-11-0 1
+1-010 1
+.names pa0 pw1 pb0 ps py1 pr5
+-1-00 1
+-10-0 1
+1-110 1
+.names pp px0 pr pi py1 ps4
+-1-00 1
+-11-0 1
+1-010 1
+.names pm pc1 pr pi py1 px4
+-1-00 1
+-10-0 1
+1-110 1
+.names pl0 pd2 new_n302 py5
+-11 1
+1-1 1
+.names pf3 pe3 pf ph py1 pz6
+-1-00 1
+-10-0 1
+1-110 1
+.names new_n402 pl0 px5
+00 1
+.names new_n364 pb2 new_n367 pn0 pc2 new_n402
+--001 0
+11-00 0
+.names pn pd1 pr pi py1 py4
+-1-00 1
+-10-0 1
+1-110 1
+.names pd4 new_n274 pe4 new_n287 pz7
+-011 1
+0101 1
+1-11 1
+.names pd3 pc3 pf ph py1 px6
+-1-00 1
+-10-0 1
+1-110 1
+.names pd4 new_n368 new_n274 new_n287 py7
+-011 1
+1-01 1
+.names po pe1 pr pi py1 pz4
+-1-00 1
+-10-0 1
+1-110 1
+.names pl0 pn0 new_n365 pc4 px7
+0001 1
+0010 1
+.names pe3 pd3 pf ph py1 py6
+-1-00 1
+-10-0 1
+1-110 1
+.names pn0 pe2 new_n272 pz5
+000 1
+011 1
+.end

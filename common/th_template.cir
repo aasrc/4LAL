@@ -1,0 +1,40 @@
+* th_template.cir -- TEMPLATE for the per-machine settings file.
+* Copyright 2026 Zettaflops LLC. This file may be freely distributed.
+*
+* FIRST RUN ON A NEW MACHINE: copy this file to th.cir in the same directory and edit
+* the marked lines. th.cir is git-ignored so each machine keeps its own and they never
+* collide in version control.
+*
+* IMPORTANT: aa.cir does `.inc th.cir`, and a failed .inc is FATAL -- ngspice reports
+* "Could not find include file th.cir" and abandons the entire .control block, so the
+* simulation does not run at all and no later default can rescue it. If you see that
+* message, you have not made this copy yet.
+
+* ---- 1. where the big output files go -------------------------------------------
+* This directory receives data files, plots and logs: possibly thousands of files and
+* hundreds of megabytes, so it is normally kept outside the git working tree. It must
+* ALREADY EXIST -- ngspice will not create it, and a write to a missing directory fails
+* with a bare "No such file or directory", no path, and the run continues regardless.
+* Note the separator differs by platform and that backslashes must be doubled, because
+* a single backslash is an escape character inside a control-language string.
+
+if $oscompiled = 6
+  setcs sep = "/"                                           $ Linux
+  setcs dir = "../../../gp"                                 $ EDIT ME
+else                                                        $ Windows reports $oscompiled = 8
+  setcs sep = "\\"                                          $ Windows
+  setcs dir = "..\\..\\..\\gp"                              $ EDIT ME
+end
+
+* ---- 2. what this machine is called ---------------------------------------------
+* myname tags the energy logs and their file names, so it should identify the machine,
+* the ngspice version and whether it runs under Docker -- anything that would make two
+* sets of numbers non-comparable. num_threads need not match the physical core count.
+* Use setcs, not set: set lowercases its value, which breaks file names on Linux.
+*
+* Examples:
+*   setcs myname="4.07-7500" num_threads=8                  $ Docker hpretl 2024.07 ngspice-42
+*   setcs myname="DL39-7100" num_threads=3                  $ Debian Live ngspice-39
+*   setcs myname="W42-365"   num_threads=10                 $ Windows 10 Beelink HX-365 ngspice-42
+
+setcs myname="unnamed-machine" num_threads=2                $ EDIT ME
